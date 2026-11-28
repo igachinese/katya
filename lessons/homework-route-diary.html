@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маршрут из голосового · Катя</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-nov27.css?v=route">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="dec06.css">
+  <script type="module" src="dec06-katya.js"></script>
+</head>
+<body class="dec06" style="--accent:#50487d">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="two-days.html">К уроку 29 ноября</a><button class="btn secondary" id="lesson-teacher-open" type="button">Как выполнить</button></nav>
+  <p class="dec-kicker">Домашнее задание · после урока 29 ноября</p>
+  <h1 class="journey-title">Маршрут из голосового</h1>
+  <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#recall" data-stage>Вспомни</a></li><li><a href="#listen" data-stage>Послушай</a></li><li><a href="#reply" data-stage>Ответь</a></li></ol><progress id="lesson-progress" value="1" max="3" aria-label="Позиция"></progress></nav>
+  <p id="lesson-audio-status" class="status listen-status" role="status"></p>
+  <header class="cover-lesson" id="lesson-cover">
+    <img src="media/two-days/hero.webp" width="1280" height="720" alt="Подруги сверяют записи в дневнике">
+    <div class="cover-copy"><p>Восстанови субботу Сяоюй по голосовому сообщению. Потом подготовь ответ о своём дне.</p></div>
+  </header>
+  <section class="sheet lesson-block" id="recall" aria-labelledby="recall-title">
+    <h2 id="recall-title">Что было в расписании?</h2>
+    <p>Без подсказки назови три действия по-китайски. Затем проверь себя.</p><div class="dec-grid"><div class="dec-card">☀️ Встать</div><div class="dec-card">🥣 Позавтракать</div><div class="dec-card">🏠 Вернуться домой</div></div><details class="hint dec-note"><summary>Сверить слова</summary><p><span lang="zh-Hans">起床 · 吃早饭 · 回家</span><br>qǐchuáng · chī zǎofàn · huí jiā</p></details>
+  </section>
+  <section class="sheet lesson-block" id="listen" aria-labelledby="listen-title">
+    <h2 id="listen-title">Суббота Сяоюй</h2>
+    <p>Сначала послушай целиком. На втором прослушивании найди четыре детали.</p><button type="button" class="btn secondary" data-clip="media/dec06/diary.mp3">Включить голосовое</button>
+      <div class="dec-check" id="wake" data-answer="1" data-success="Да, 七点半 — семь тридцать." data-hint="Переслушай начало. Ищи время прямо перед 起床."><h3>Во сколько она встала?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">07:00</button><button class="btn secondary" type="button" data-choice="1">07:30</button><button class="btn secondary" type="button" data-choice="2">08:00</button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-check" id="breakfast" data-answer="2" data-success="Да, 八点吃早饭." data-hint="Прислушайся к числу перед 吃早饭."><h3>Во сколько она позавтракала?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">08:30</button><button class="btn secondary" type="button" data-choice="1">07:30</button><button class="btn secondary" type="button" data-choice="2">08:00</button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-check" id="transport" data-answer="1" data-success="Да, 坐公共汽车." data-hint="В третьей части ищи слово после 坐."><h3>На чём она поехала в библиотеку?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">На велосипеде</button><button class="btn secondary" type="button" data-choice="1">На автобусе</button><button class="btn secondary" type="button" data-choice="2">Пешком</button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-check" id="return" data-answer="1" data-success="Да, 四点回家. Из предыдущей фразы ясно, что это день." data-hint="Послушай конец. Два часа — время поездки в библиотеку."><h3>На какое время в дневнике стоит возвращение домой?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">14:00</button><button class="btn secondary" type="button" data-choice="1">16:00</button><button class="btn secondary" type="button" data-choice="2">16:30</button></div><p role="status" class="dec-status"></p></div>
+      <details class="hint dec-note"><summary>Открыть текст для сверки</summary><p><span lang="zh-Hans">小雨星期六早上七点半起床，八点吃早饭。下午两点坐公共汽车去图书馆，四点回家。</span></p></details>
+  </section>
+  <section class="sheet lesson-block" id="reply" aria-labelledby="reply-title">
+    <h2 id="reply-title">Твой ответ Сяоюй</h2>
+    <p>Напиши две фразы по-китайски. В первой скажи, во сколько встаёшь. Во второй укажи, куда и как добираешься. Прочитай обе вслух.</p>
+      <label class="dec-writing" for="voice-reply">Моё сообщение<textarea lang="zh-Hans" id="voice-reply" data-save data-required></textarea></label><details class="hint dec-note"><summary>Подсказка после своей попытки</summary><p><span lang="zh-Hans">我早上……起床。我坐……去……。</span> Если идёшь пешком, начни вторую фразу с <span lang="zh-Hans">我走路去……。</span></p></details><div class="actions dec-homework"><button class="btn" type="button" id="mark-complete">Отметить как выполненное</button></div><p id="homework-result" class="dec-status" role="status"></p>
+  </section>
+  <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Как выполнить</h2><p>12–15 минут. В первом этапе ответь вслух. Во втором опирайся на запись. В третьем вкладка сохраняет текст в этом браузере. Покажи его преподавателю или прочитай на следующем уроке.</p></dialog>
+</main>
+</body>
+</html>

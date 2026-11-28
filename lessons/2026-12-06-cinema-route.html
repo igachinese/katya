@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Успеем к началу фильма? · Катя</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-nov27.css?v=route">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="dec06.css">
+  <script type="module" src="dec06-katya.js"></script>
+</head>
+<body class="dec06" style="--accent:#50487d">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="homework-route-diary.html">Домашка после 29 ноября</a><button class="btn secondary" id="lesson-teacher-open" type="button">Сценарий урока</button></nav>
+  <p class="dec-kicker">6 декабря · транспорт и время</p>
+  <h1 class="journey-title">Успеем к началу фильма?</h1>
+  <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#recall" data-stage>Разогрев</a></li><li><a href="#words" data-stage>Новые слова</a></li><li><a href="#messages" data-stage>Аудио</a></li><li><a href="#decision" data-stage>Решение</a></li><li><a href="#say" data-stage>Диалог</a></li><li><a href="#exit" data-stage>Итог</a></li></ol><progress id="lesson-progress" value="1" max="6" aria-label="Позиция"></progress></nav>
+  <p id="lesson-audio-status" class="status listen-status" role="status"></p>
+  <header class="cover-lesson" id="lesson-cover">
+    <img src="media/dec06/cover.webp" width="1280" height="720" alt="Две подруги у кинотеатра и такси у тротуара">
+    <div class="cover-copy"><p>У двух подруг разные маршруты. Узнай, во сколько они приедут, и выбери дорогу для себя.</p></div>
+  </header>
+  <section class="sheet lesson-block" id="recall" aria-labelledby="recall-title">
+    <h2 id="recall-title">Вспомни свой день</h2>
+    <p>Назови два действия и время, когда ты их обычно делаешь. Затем выбери правильный порядок слов.</p>
+      <div class="dec-check" id="time-recall" data-answer="1" data-success="Да. После 我 звучит время, затем действие." data-hint="Поставь время после 我 и до 回家. Для половины нужен 半."><h3>Как сказать «Я возвращаюсь домой в половине третьего дня»?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0"><span lang="zh-Hans">我回家下午两点半。</span></button><button class="btn secondary" type="button" data-choice="1"><span lang="zh-Hans">我下午两点半回家。</span></button><button class="btn secondary" type="button" data-choice="2"><span lang="zh-Hans">我下午两点回家。</span></button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-card dec-note"><p>Скажи, как добираешься до школы. Назови ещё два способа, которые были в прошлом уроке.</p><details class="hint dec-note"><summary>Вспомнить транспорт</summary><p><span lang="zh-Hans">走路去学校 · 骑自行车去学校 · 坐公共汽车去学校</span></p></details></div>
+  </section>
+  <section class="sheet lesson-block" id="words" aria-labelledby="words-title">
+    <h2 id="words-title">Во сколько ты приедешь?</h2>
+    <p>Послушай новые слова в коротких фразах. Затем спрячь китайский текст и назови слова по картинкам.</p>
+      <button class="btn secondary" type="button" id="hide-words" aria-pressed="false" aria-controls="route-words">Спрятать китайский текст</button>
+      <div class="dec-grid dec-note" id="route-words"><article class="dec-card"><span class="dec-symbol" aria-hidden="true">🚕</span><strong class="dec-zh" lang="zh-Hans">出租车</strong><span class="dec-pinyin">chūzūchē</span><div>такси</div><button type="button" class="btn secondary" data-clip="media/dec06/taxi.mp3">Послушать</button></article><article class="dec-card"><span class="dec-symbol" aria-hidden="true">🚆</span><strong class="dec-zh" lang="zh-Hans">火车</strong><span class="dec-pinyin">huǒchē</span><div>поезд</div><button type="button" class="btn secondary" data-clip="media/dec06/train.mp3">Послушать</button></article><article class="dec-card"><span class="dec-symbol" aria-hidden="true">🕝</span><strong class="dec-zh" lang="zh-Hans">到</strong><span class="dec-pinyin">dào</span><div>прибывать</div><button type="button" class="btn secondary" data-clip="media/dec06/arrive.mp3">Послушать</button></article><article class="dec-card"><span class="dec-symbol" aria-hidden="true">🎬</span><strong class="dec-zh" lang="zh-Hans">电影院</strong><span class="dec-pinyin">diànyǐngyuàn</span><div>кинотеатр</div><button type="button" class="btn secondary" data-clip="media/dec06/cinema.mp3">Послушать</button></article></div>
+      <div class="dec-check" id="go-arrive" data-answer="0" data-success="Верно. 到 передаёт прибытие." data-hint="去 говорит о том, что человек отправляется куда-то."><h3>В какой фразе говорится о прибытии в 14:30?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0"><span lang="zh-Hans">下午两点半到。</span></button><button class="btn secondary" type="button" data-choice="1"><span lang="zh-Hans">下午两点半去。</span></button></div><p role="status" class="dec-status"></p></div>
+  </section>
+  <section class="sheet lesson-block" id="messages" aria-labelledby="messages-title">
+    <h2 id="messages-title">Два сообщения про один фильм</h2>
+    <p>На первом прослушивании определи место встречи. На втором отметь время прибытия каждой подруги.</p>
+      <div class="actions"><button type="button" class="btn secondary" data-clip="media/dec06/xiaoyu.mp3">Голосовое Сяоюй</button><button type="button" class="btn secondary" data-clip="media/dec06/keke.mp3">Ответ Кэ-кэ</button></div>
+      <div class="dec-check" id="place" data-answer="1" data-success="Да, в кинотеатр." data-hint="Ищи место после 去."><h3>Куда едут подруги?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0"><span lang="zh-Hans">学校</span></button><button class="btn secondary" type="button" data-choice="1"><span lang="zh-Hans">电影院</span></button><button class="btn secondary" type="button" data-choice="2"><span lang="zh-Hans">图书馆</span></button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-check" id="arrival-one" data-answer="0" data-success="Верно, 两点半到." data-hint="Ищи время перед 到. 三点 — начало фильма."><h3>Когда приезжает Сяоюй?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">14:30</button><button class="btn secondary" type="button" data-choice="1">14:45</button><button class="btn secondary" type="button" data-choice="2">15:00</button></div><p role="status" class="dec-status"></p></div>
+      <div class="dec-check" id="arrival-two" data-answer="2" data-success="Верно, 两点四十五分到." data-hint="Переслушай второе сообщение и улови минуты."><h3>Когда приезжает Кэ-кэ?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">14:30</button><button class="btn secondary" type="button" data-choice="1">15:00</button><button class="btn secondary" type="button" data-choice="2">14:45</button></div><p role="status" class="dec-status"></p></div>
+      <details class="hint dec-note"><summary>Текст двух записей</summary><p><span lang="zh-Hans">可可，下午好！电影下午三点开始。我坐出租车去电影院，两点半到。你怎么去？</span></p><p><span lang="zh-Hans">我坐公共汽车去电影院，下午两点四十五分到。</span></p></details>
+  </section>
+  <section class="sheet lesson-block" id="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title">Выбери рейс по условиям</h2>
+    <p>Ты выходишь из дома в 14:20. До кинотеатра нужно добраться к 14:50, а у тебя максимум 6 юаней. Какой вариант подходит?</p>
+      <table class="dec-table"><thead><tr><th scope="col">Транспорт</th><th scope="col">Выезд</th><th scope="col">Прибытие</th><th scope="col">Цена</th></tr></thead><tbody><tr><td><span lang="zh-Hans">出租车</span></td><td>14:20</td><td>14:35</td><td>18 ¥</td></tr><tr><td><span lang="zh-Hans">公共汽车</span></td><td>14:30</td><td>14:45</td><td>3 ¥</td></tr><tr><td><span lang="zh-Hans">火车</span></td><td>14:35</td><td>14:55</td><td>6 ¥</td></tr></tbody></table>
+      <div class="dec-check" id="route-check" data-answer="2" data-success="Автобус приезжает в 14:45 и стоит 3 юаня." data-hint="Сверь сразу два условия. Такси дороже 6 юаней, а поезд приезжает после 14:50."><h3>Как поедешь?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0"><span lang="zh-Hans">坐火车</span></button><button class="btn secondary" type="button" data-choice="1"><span lang="zh-Hans">坐出租车</span></button><button class="btn secondary" type="button" data-choice="2"><span lang="zh-Hans">坐公共汽车</span></button></div><p role="status" class="dec-status"></p></div>
+      <p>Таблица учебная. Для устного ответа используй <span lang="zh-Hans">我坐……去电影院。下午……到。</span></p>
+  </section>
+  <section class="sheet lesson-block" id="say" aria-labelledby="say-title">
+    <h2 id="say-title">Договоритесь о встрече</h2>
+    <p>Преподаватель играет подругу. Спроси, как она поедет, и уточни время прибытия. Затем предложи свой вариант. Во втором раунде поменяйтесь ролями и выберите другие время и транспорт.</p>
+      <label class="dec-writing" for="meeting">Если нужно, запиши свой вариант<textarea lang="zh-Hans" id="meeting" data-save></textarea></label><details class="hint dec-note"><summary>Речевые опоры</summary><p><span lang="zh-Hans">你怎么去电影院？你几点到？我坐……去。下午……到。</span></p></details>
+  </section>
+  <section class="sheet lesson-block" id="exit" aria-labelledby="exit-title">
+    <h2 id="exit-title">Проверка на новой фразе</h2>
+    <p>Послушай новую фразу. Отметь время приезда и скажи вслух, каким транспортом едет человек.</p><button type="button" class="btn secondary" data-clip="media/dec06/exit.mp3">Послушать</button>
+      <div class="dec-check" id="transfer" data-answer="1" data-success="Верно, 五点到. Транспорт — 火车." data-hint="Четыре часа звучит рядом с отправлением. Прислушайся к концу."><h3>Во сколько она приедет?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0">16:00</button><button class="btn secondary" type="button" data-choice="1">17:00</button><button class="btn secondary" type="button" data-choice="2">17:30</button></div><p role="status" class="dec-status"></p></div>
+      <details class="hint dec-note"><summary>Текст для сверки</summary><p><span lang="zh-Hans">我下午四点坐火车回家，五点到。</span></p></details><p>Назови одно слово, которое стало легче понять на слух, и одно, которое стоит повторить.</p>
+  </section>
+  <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Сценарий урока</h2><ol><li>8 мин. Самостоятельно восстановить домашнее голосовое и назвать два действия с временем.</li><li>9 мин. Ввести четыре слова через картинку и короткие модели. Проверить 去 / 到.</li><li>10 мин. Два прохода аудирования, от общего смысла к деталям.</li><li>12 мин. Проверить выбор по двум условиям. Попросить ученицу объяснить время по-китайски.</li><li>15 мин. Ролевой диалог с обменом ролями. Преподаватель отвечает своим временем и видом транспорта.</li><li>6 мин. Новый короткий пример и рефлексия. Отметить, что получилось без опоры.</li></ol><p>Ядро Easy Steps to Chinese 1 — время, распорядок и транспорт. Ввод на уроке — 到、出租车、火车、电影院. 开始 в записи служит контекстом, его можно объяснить одним словом.</p></dialog>
+</main>
+</body>
+</html>
