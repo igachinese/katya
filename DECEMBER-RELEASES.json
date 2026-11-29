@@ -4,13 +4,13 @@
   "repo": "igachinese/katya",
   "entries": [
     {
-      "date": "2026-12-06",
+      "date": "2026-12-13",
       "minutes": 60,
       "lesson": {
         "title": "Успеем к началу фильма?",
-        "page": "lessons/2026-12-06-cinema-route.html",
+        "page": "lessons/2026-12-13-cinema-route.html",
         "files": [
-          "lessons/2026-12-06-cinema-route.html",
+          "lessons/2026-12-13-cinema-route.html",
           "lessons/dec06-activities.js",
           "lessons/dec06-katya.js",
           "lessons/dec06.css",
@@ -30,23 +30,24 @@
       },
       "homework": {
         "title": "Голосовое по дороге",
-        "page": "lessons/2026-12-06-home-cinema.html",
+        "page": "lessons/2026-12-13-home-cinema.html",
         "files": [
-          "lessons/2026-12-06-home-cinema.html",
+          "lessons/2026-12-13-home-cinema.html",
           "lessons/december-run.js",
           "lessons/media/dec06/cover.webp",
-          "lessons/media/december-voices/k06-message.mp3"
+          "lessons/media/december-voices/k06-message.mp3",
+          "lessons/december.css"
         ]
       }
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-20",
       "minutes": 60,
       "lesson": {
         "title": "Что надеть в кино?",
-        "page": "lessons/2026-12-13-cinema-outfit.html",
+        "page": "lessons/2026-12-20-cinema-outfit.html",
         "files": [
-          "lessons/2026-12-13-cinema-outfit.html",
+          "lessons/2026-12-20-cinema-outfit.html",
           "lessons/december-run.js",
           "lessons/media/december-k13/cover.webp",
           "lessons/media/december-voices/k13-clothes.mp3",
@@ -55,28 +56,30 @@
           "lessons/media/december-voices/k13-girl-b.mp3",
           "lessons/media/december-voices/k13-piece.mp3",
           "lessons/media/december-voices/k13-recall.mp3",
-          "lessons/media/december-voices/k13-wear.mp3"
+          "lessons/media/december-voices/k13-wear.mp3",
+          "lessons/december.css"
         ]
       },
       "homework": {
         "title": "Узнай подругу в кино",
-        "page": "lessons/2026-12-13-home-outfit.html",
+        "page": "lessons/2026-12-20-home-outfit.html",
         "files": [
-          "lessons/2026-12-13-home-outfit.html",
+          "lessons/2026-12-20-home-outfit.html",
           "lessons/december-run.js",
           "lessons/media/december-k13/cover.webp",
-          "lessons/media/december-voices/k13-home.mp3"
+          "lessons/media/december-voices/k13-home.mp3",
+          "lessons/december.css"
         ]
       }
     },
     {
-      "date": "2026-12-20",
+      "date": "2026-12-27",
       "minutes": 60,
       "lesson": {
         "title": "Дождь меняет планы",
-        "page": "lessons/2026-12-20-weather-plan.html",
+        "page": "lessons/2026-12-27-weather-plan.html",
         "files": [
-          "lessons/2026-12-20-weather-plan.html",
+          "lessons/2026-12-27-weather-plan.html",
           "lessons/december-run.js",
           "lessons/media/december-k20/cover.webp",
           "lessons/media/december-k20/rain.mp3",
@@ -85,18 +88,20 @@
           "lessons/media/december-voices/k20-friend.mp3",
           "lessons/media/december-voices/k20-rain.mp3",
           "lessons/media/december-voices/k20-report.mp3",
-          "lessons/media/december-voices/k20-weather.mp3"
+          "lessons/media/december-voices/k20-weather.mp3",
+          "lessons/december.css"
         ]
       },
       "homework": {
         "title": "Встреча в дождливый день",
-        "page": "lessons/2026-12-20-home-weather.html",
+        "page": "lessons/2026-12-27-home-weather.html",
         "files": [
-          "lessons/2026-12-20-home-weather.html",
+          "lessons/2026-12-27-home-weather.html",
           "lessons/december-run.js",
           "lessons/media/december-k20/cover.webp",
           "lessons/media/december-voices/k20-home-a.mp3",
-          "lessons/media/december-voices/k20-home-b.mp3"
+          "lessons/media/december-voices/k20-home-b.mp3",
+          "lessons/december.css"
         ]
       }
     }
