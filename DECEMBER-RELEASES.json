@@ -1,0 +1,104 @@
+{
+  "branch": "drafts/december-2026",
+  "pagesBranch": "main",
+  "repo": "igachinese/katya",
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "minutes": 60,
+      "lesson": {
+        "title": "Успеем к началу фильма?",
+        "page": "lessons/2026-12-06-cinema-route.html",
+        "files": [
+          "lessons/2026-12-06-cinema-route.html",
+          "lessons/dec06-activities.js",
+          "lessons/dec06-katya.js",
+          "lessons/dec06.css",
+          "lessons/lesson-nov27.css",
+          "lessons/lesson-route.css",
+          "lessons/lesson-route.js",
+          "lessons/lesson-studio-v2.css",
+          "lessons/media/dec06/arrive.mp3",
+          "lessons/media/dec06/cinema.mp3",
+          "lessons/media/dec06/cover.webp",
+          "lessons/media/dec06/exit.mp3",
+          "lessons/media/dec06/keke.mp3",
+          "lessons/media/dec06/taxi.mp3",
+          "lessons/media/dec06/train.mp3",
+          "lessons/media/dec06/xiaoyu.mp3"
+        ]
+      },
+      "homework": {
+        "title": "Голосовое по дороге",
+        "page": "lessons/2026-12-06-home-cinema.html",
+        "files": [
+          "lessons/2026-12-06-home-cinema.html",
+          "lessons/december-run.js",
+          "lessons/media/dec06/cover.webp",
+          "lessons/media/december-voices/k06-message.mp3"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "minutes": 60,
+      "lesson": {
+        "title": "Что надеть в кино?",
+        "page": "lessons/2026-12-13-cinema-outfit.html",
+        "files": [
+          "lessons/2026-12-13-cinema-outfit.html",
+          "lessons/december-run.js",
+          "lessons/media/december-k13/cover.webp",
+          "lessons/media/december-voices/k13-clothes.mp3",
+          "lessons/media/december-voices/k13-exit.mp3",
+          "lessons/media/december-voices/k13-girl-a.mp3",
+          "lessons/media/december-voices/k13-girl-b.mp3",
+          "lessons/media/december-voices/k13-piece.mp3",
+          "lessons/media/december-voices/k13-recall.mp3",
+          "lessons/media/december-voices/k13-wear.mp3"
+        ]
+      },
+      "homework": {
+        "title": "Узнай подругу в кино",
+        "page": "lessons/2026-12-13-home-outfit.html",
+        "files": [
+          "lessons/2026-12-13-home-outfit.html",
+          "lessons/december-run.js",
+          "lessons/media/december-k13/cover.webp",
+          "lessons/media/december-voices/k13-home.mp3"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "minutes": 60,
+      "lesson": {
+        "title": "Дождь меняет планы",
+        "page": "lessons/2026-12-20-weather-plan.html",
+        "files": [
+          "lessons/2026-12-20-weather-plan.html",
+          "lessons/december-run.js",
+          "lessons/media/december-k20/cover.webp",
+          "lessons/media/december-k20/rain.mp3",
+          "lessons/media/december-voices/k20-cold.mp3",
+          "lessons/media/december-voices/k20-exit.mp3",
+          "lessons/media/december-voices/k20-friend.mp3",
+          "lessons/media/december-voices/k20-rain.mp3",
+          "lessons/media/december-voices/k20-report.mp3",
+          "lessons/media/december-voices/k20-weather.mp3"
+        ]
+      },
+      "homework": {
+        "title": "Встреча в дождливый день",
+        "page": "lessons/2026-12-20-home-weather.html",
+        "files": [
+          "lessons/2026-12-20-home-weather.html",
+          "lessons/december-run.js",
+          "lessons/media/december-k20/cover.webp",
+          "lessons/media/december-voices/k20-home-a.mp3",
+          "lessons/media/december-voices/k20-home-b.mp3"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Голосовое по дороге · Катя</title>
+  <link rel="stylesheet" href="./december.css">
+  <script src="december-run.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-06-cinema-route.html">К уроку</a><button id="teacher-open" class="button soft" type="button">Как выполнить</button></nav>
+  <header class="title"><p class="kicker">6 декабря · домашнее задание · 12 мин</p><h1>Голосовое по дороге</h1></header>
+  <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Вспомни</a><a data-stage href="#stage-2">Послушай</a><a data-stage href="#stage-3">Ответь</a></div><progress id="route-progress" max="3" value="1" aria-label="Позиция в уроке"></progress></nav>
+  <div class="toolbar"><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
+  <p id="audio-status" class="feedback" role="status"></p>
+  <figure id="cover" class="cover"><img width="1280" height="720" src="media/dec06/cover.webp" alt="Подруги у кинотеатра"><figcaption>Передай подруге, куда едешь и когда приедешь.</figcaption></figure>
+  <section id="stage-1" class="stage" aria-labelledby="title-1">
+    <h2 tabindex="-1" id="title-1">Отправление или прибытие?</h2><p>Скажи вслух, что означает 到. Затем выбери фразу.</p>
+
+
+
+
+    <article class="question" data-question><h3>В какой фразе говорят «приеду в четыре»?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span><span class="cn" lang="zh-Hans">我四点到。</span></span></button><button class="choice" type="button" data-answer="1"><span><span class="cn" lang="zh-Hans">我四点去学校。</span></span></button><button class="choice" type="button" data-answer="2"><span><span class="cn" lang="zh-Hans">我五点到。</span></span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-2" class="stage" aria-labelledby="title-2" hidden>
+    <h2 tabindex="-1" id="title-2">Новый маршрут Сяоюй</h2><p>Сначала улови, куда она едет. Затем послушай время и транспорт.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="k06-message">Голосовое Сяоюй</button><details data-transcript="k06-message"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">我下午三点坐出租车去电影院，三点半到。</span> <span class="py" lang="zh-Latn">Wǒ xiàwǔ sān diǎn zuò chūzūchē qù diànyǐngyuàn, sān diǎn bàn dào.</span></p></details></div>
+    <article class="question" data-question><h3>На чём она поедет?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span>На автобусе</span></button><button class="choice" type="button" data-answer="1"><span>На такси</span></button><button class="choice" type="button" data-answer="2"><span>На поезде</span></button></div><p class="feedback" role="status"></p></article><article class="question" data-question><h3>Во сколько она приедет?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span>15:00</span></button><button class="choice" type="button" data-answer="1"><span>16:30</span></button><button class="choice" type="button" data-answer="2"><span>15:30</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-3" class="stage" aria-labelledby="title-3" hidden>
+    <h2 tabindex="-1" id="title-3">Твоё сообщение</h2><p>Напиши две фразы. Скажи, куда и как ты поедешь, а затем во сколько приедешь.</p>
+
+
+
+
+
+    <label class="write" for="reply-3">Моё сообщение<textarea id="reply-3" lang="zh-Hans" spellcheck="false"></textarea></label>
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">我坐公共汽车去电影院。下午四点到。</span></p></details>
+
+
+    <button id="complete" class="button" type="button">Отметить как выполненное</button><p class="feedback" id="complete-status" role="status"></p>
+
+  </section>
+  <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Как выполнить</h2><ol><li>Три коротких вопроса, затем две собственные фразы. Первый выбор отдельно виден в итогах. Вопрос о способе и вопрос о времени проверяются независимо.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+  <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
+</main>
+<script type="application/json" id="unit-data">{"student":"katya","slug":"2026-12-06-home-cinema","kid":false,"stages":[{"questions":[{"ask":"В какой фразе говорят «приеду в четыре»?","options":["我四点到。","我四点去学校。","我五点到。"],"answer":0,"correct":"四点到 — прибытие в четыре.","hint":"到 передаёт прибытие. Проверь число."}]},{"questions":[{"ask":"На чём она поедет?","options":["На автобусе","На такси","На поезде"],"answer":1,"correct":"Верно, 出租车.","hint":"Прислушайся к слову после 坐.","listen":"k06-message"},{"ask":"Во сколько она приедет?","options":["15:00","16:30","15:30"],"answer":2,"correct":"Верно, в половине четвёртого.","hint":"Время перед 到 — прибытие.","listen":"k06-message"}]},{}]}</script>
+</body>
+</html>
