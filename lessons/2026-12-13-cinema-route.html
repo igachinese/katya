@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="lesson-route.css">
   <link rel="stylesheet" href="dec06.css">
   <script type="module" src="dec06-katya.js"></script>
-</head>
+<style>.exchange{margin:18px 0;padding:16px;border:1px solid #bdcbc4;border-radius:16px;background:#f8faf6;color:#203b34}.exchange button,.exchange select{font:inherit;margin:4px;padding:8px;min-height:44px}.exchange textarea{width:100%;font:inherit}.exchange [hidden]{display:none!important}.exchange [role=status]{min-height:1.6em}</style></head>
 <body class="dec06" style="--accent:#50487d">
 <main>
-  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="homework-route-diary.html">Домашка после 29 ноября</a><button class="btn secondary" id="lesson-teacher-open" type="button">Сценарий урока</button></nav>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="homework-route-diary.html">Домашка после 29 ноября</a></nav>
   <p class="dec-kicker">13 декабря · транспорт и время</p>
   <h1 class="journey-title">Успеем к началу фильма?</h1>
   <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#recall" data-stage>Разогрев</a></li><li><a href="#words" data-stage>Новые слова</a></li><li><a href="#messages" data-stage>Аудио</a></li><li><a href="#decision" data-stage>Решение</a></li><li><a href="#say" data-stage>Диалог</a></li><li><a href="#exit" data-stage>Итог</a></li></ol><progress id="lesson-progress" value="1" max="6" aria-label="Позиция"></progress></nav>
@@ -49,7 +49,18 @@
       <table class="dec-table"><thead><tr><th scope="col">Транспорт</th><th scope="col">Выезд</th><th scope="col">Прибытие</th><th scope="col">Цена</th></tr></thead><tbody><tr><td><span lang="zh-Hans">出租车</span></td><td>14:20</td><td>14:35</td><td>18 ¥</td></tr><tr><td><span lang="zh-Hans">公共汽车</span></td><td>14:30</td><td>14:45</td><td>3 ¥</td></tr><tr><td><span lang="zh-Hans">火车</span></td><td>14:35</td><td>14:55</td><td>6 ¥</td></tr></tbody></table>
       <div class="dec-check" id="route-check" data-answer="2" data-success="Автобус приезжает в 14:45 и стоит 3 юаня." data-hint="Сверь сразу два условия. Такси дороже 6 юаней, а поезд приезжает после 14:50."><h3>Как поедешь?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="0"><span lang="zh-Hans">坐火车</span></button><button class="btn secondary" type="button" data-choice="1"><span lang="zh-Hans">坐出租车</span></button><button class="btn secondary" type="button" data-choice="2"><span lang="zh-Hans">坐公共汽车</span></button></div><p role="status" class="dec-status"></p></div>
       <p>Таблица учебная. Для устного ответа используй <span lang="zh-Hans">我坐……去电影院。下午……到。</span></p>
-  </section>
+  <div class="exchange" aria-label="А если условия изменились?"><h3>А если условия изменились?</h3><p>Используй расписание выше. Выбери транспорт, который подходит новой пассажирке, и назови по-китайски время прибытия.</p><p data-brief>У тебя 18 юаней. В кассе нужно быть к 14:40.</p><div><button class="btn" type="button" data-v="0" lang="zh">出租车</button> <button class="btn" type="button" data-v="1" lang="zh">公共汽车</button> <button class="btn" type="button" data-v="2" lang="zh">火车</button> </div><button type="button" class="button btn secondary" data-start>Другая пассажирка</button><p role="status" data-result></p></div>
+<script>(() => {
+  const card = document.currentScript.previousElementSibling;
+  const find = (selector) => card.querySelector(selector);
+  const report = (text) => { find('[data-result]').textContent = text; };
+
+ const cases=[['У тебя 18 юаней. В кассе нужно быть к 14:40.',0,'Такси приходит в 14:35.'],['У тебя 3 юаня. Приезжай к 14:50.',1,'Автобус стоит 3 юаня и приходит в 14:45.'],['Ты свободна только после 14:30. Встреча в 15:00, бюджет 6 юаней.',2,'Поезд отправляется в 14:35 и приходит в 14:55.']];
+ let r=0;find('[data-start]').onclick=()=>{r=(r+1)%cases.length;find('[data-brief]').textContent=cases[r][0];report('');};
+ card.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>report(Number(b.dataset.v)===cases[r][1]?cases[r][2]+' Назови время подруге.':'Проверь цену, время выезда и время прибытия.'));
+
+})();</script>
+</section>
   <section class="sheet lesson-block" id="say" aria-labelledby="say-title">
     <h2 id="say-title">Договоритесь о встрече</h2>
     <p>Преподаватель играет подругу. Спроси, как она поедет, и уточни время прибытия. Затем предложи свой вариант. Во втором раунде поменяйтесь ролями и выберите другие время и транспорт.</p>
@@ -63,7 +74,7 @@
   <p><a class="btn secondary" href="2026-12-13-home-cinema.html">Голосовое по дороге · домашнее задание</a></p>
   </section>
   <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
-  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Сценарий урока</h2><ol><li>8 мин. Самостоятельно восстановить домашнее голосовое и назвать два действия с временем.</li><li>9 мин. Ввести четыре слова через картинку и короткие модели. Проверить 去 / 到.</li><li>10 мин. Два прохода аудирования, от общего смысла к деталям.</li><li>12 мин. Проверить выбор по двум условиям. Попросить ученицу объяснить время по-китайски.</li><li>15 мин. Ролевой диалог с обменом ролями. Преподаватель отвечает своим временем и видом транспорта.</li><li>6 мин. Новый короткий пример и рефлексия. Отметить, что получилось без опоры.</li></ol><p>Ядро Easy Steps to Chinese 1 — время, распорядок и транспорт. Ввод на уроке — 到、出租车、火车、电影院. 开始 в записи служит контекстом, его можно объяснить одним словом.</p></dialog>
+
 </main>
 </body>
 </html>

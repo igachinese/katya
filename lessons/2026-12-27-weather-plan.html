@@ -7,10 +7,10 @@
   <title>Дождь меняет планы · Катя</title>
   <link rel="stylesheet" href="./december.css">
   <script src="december-run.js" defer></script>
-</head>
+<style>.exchange{margin:18px 0;padding:16px;border:1px solid #bdcbc4;border-radius:16px;background:#f8faf6;color:#203b34}.exchange button,.exchange select{font:inherit;margin:4px;padding:8px;min-height:44px}.exchange textarea{width:100%;font:inherit}.exchange [hidden]{display:none!important}.exchange [role=status]{min-height:1.6em}</style></head>
 <body>
 <main>
-  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-27-home-weather.html">Домашнее задание</a><button id="teacher-open" class="button soft" type="button">Сценарий урока</button></nav>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-27-home-weather.html">Домашнее задание</a></nav>
   <header class="title"><p class="kicker">27 декабря · урок · 60 мин</p><h1>Дождь меняет планы</h1></header>
   <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Вспомни</a><a data-stage href="#stage-2">Слова</a><a data-stage href="#stage-3">Аудио</a><a data-stage href="#stage-4">Читай</a><a data-stage href="#stage-5">Говори</a><a data-stage href="#stage-6">Итог</a></div><progress id="route-progress" max="6" value="1" aria-label="Позиция в уроке"></progress></nav>
   <div class="toolbar"><button class="button soft sound" id="ambient" aria-pressed="false" type="button">Звук сцены</button><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
@@ -85,7 +85,18 @@
 
 
 
-  </section>
+  <div class="exchange" aria-label="Перенеси встречу одним сообщением"><h3>Перенеси встречу одним сообщением</h3><p>Открой новую погоду. Сохрани время встречи, когда меняешь место, или сохрани место, когда меняешь время.</p><p data-plan lang="zh">下午三点，电影院门口见。</p><button type="button" class="button btn secondary" data-start>Получить новость</button><p data-news></p><label>Сообщение подруге<br><textarea rows="2" placeholder="我们……见吧。"></textarea></label><details><summary>Сверить две детали после ответа</summary><p data-example></p></details><p role="status" data-result></p></div>
+<script>(() => {
+  const card = document.currentScript.previousElementSibling;
+  const find = (selector) => card.querySelector(selector);
+  const report = (text) => { find('[data-result]').textContent = text; };
+
+ const cases=[['下雨了。时间不变。','下午三点在电影院里面见吧。'],['雨停了。朋友四点才到。','下午四点在电影院门口见吧。'],['天气很冷。时间不变。','下午三点在电影院里面见吧。']];
+ let r=0;function show(){find('[data-news]').textContent=cases[r][0];find('[data-example]').textContent=cases[r][1];find('details').open=false;find('textarea').value='';}
+ show();find('[data-start]').onclick=()=>{r=(r+1)%cases.length;show();report('Отправь обновление устно, затем запиши его.');};
+
+})();</script>
+</section>
   <section id="stage-6" class="stage" aria-labelledby="title-6" hidden>
     <h2 tabindex="-1" id="title-6">Новая ситуация</h2><p>Услышь, где и когда человек предлагает встретиться. Назови оба факта до открытия текста.</p>
 
@@ -101,7 +112,7 @@
     <div class="after"><p>После урока</p><a class="button soft" href="2026-12-27-home-weather.html">Встреча в дождливый день · домашнее задание</a></div>
   </section>
   <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
-  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Сценарий урока · 60 мин</h2><ol><li>8 мин. Отложенное повторение одежды и времени встречи.</li><li>10 мин. Ввести 天气、冷、下雨 по сцене. 雨伞 дать по картинке, если понадобится.</li><li>10 мин. Новый прогноз и реакция подруги. Аудио целиком, затем поиск детали.</li><li>12 мин. Прочитать два плана, сверить оба условия.</li><li>14 мин. Договориться о встрече. Сменить условие и повторить переговоры.</li><li>6 мин. Новый голос и один короткий факт про место или время.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+
   <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
 </main>
 <script type="application/json" id="unit-data">{"student":"katya","slug":"2026-12-20-weather-plan","ambient":"media/december-k20/rain.mp3","kid":false,"stages":[{"questions":[{"ask":"Какая фраза про одежду?","options":["我穿一件外套。","我坐出租车。","我下午三点到。"],"answer":0,"correct":"Да, 穿一件外套.","hint":"Найди глагол 穿."}]},{},{"questions":[{"ask":"Когда будет дождь?","options":["Утром","Днём","В сообщении нет времени"],"answer":1,"correct":"Да, 下午.","hint":"Время звучит прямо перед 下雨.","listen":"k20-report"},{"ask":"Как подруга предлагает добраться?","options":["На поезде","Пешком","На такси"],"answer":2,"correct":"Да, 坐出租车.","hint":"Какой транспорт звучит после 坐?","listen":"k20-friend"}]},{"questions":[{"ask":"Выбери подходящий план.","options":[{"label":"下午三点在电影院见。","art":"🎬"},{"label":"下午四点在电影院见。","art":"🎬"},{"label":"下午三点在电影院外边见。","art":"🌧"}],"answer":0,"correct":"Встреча в кинотеатре в 15:00, до фильма.","hint":"Проверь и время, и условие про дождь."}]},{},{"questions":[{"ask":"Где встреча?","options":["В кинотеатре","В библиотеке","В школе"],"answer":1,"correct":"Да, 图书馆. Во сколько?","hint":"Прислушайся к месту после 在.","listen":"k20-exit"}]}]}</script>

@@ -7,10 +7,10 @@
   <title>Что надеть в кино? · Катя</title>
   <link rel="stylesheet" href="./december.css">
   <script src="december-run.js" defer></script>
-</head>
+<style>.exchange{margin:18px 0;padding:16px;border:1px solid #bdcbc4;border-radius:16px;background:#f8faf6;color:#203b34}.exchange button,.exchange select{font:inherit;margin:4px;padding:8px;min-height:44px}.exchange textarea{width:100%;font:inherit}.exchange [hidden]{display:none!important}.exchange [role=status]{min-height:1.6em}</style></head>
 <body>
 <main>
-  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-home-outfit.html">Домашнее задание</a><button id="teacher-open" class="button soft" type="button">Сценарий урока</button></nav>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-home-outfit.html">Домашнее задание</a></nav>
   <header class="title"><p class="kicker">20 декабря · урок · 60 мин</p><h1>Что надеть в кино?</h1></header>
   <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Вспомни</a><a data-stage href="#stage-2">Слова</a><a data-stage href="#stage-3">Аудио</a><a data-stage href="#stage-4">Читай</a><a data-stage href="#stage-5">Говори</a><a data-stage href="#stage-6">Итог</a></div><progress id="route-progress" max="6" value="1" aria-label="Позиция в уроке"></progress></nav>
   <div class="toolbar"><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
@@ -85,7 +85,17 @@
 
 
 
-  </section>
+  <div class="exchange" aria-label="Узнай меня у входа"><h3>Узнай меня у входа</h3><p>Подруга выбирает человека и прячет карточку. Опиши одежду и цвет по-китайски. Собеседница должна найти тебя среди трёх гостей.</p><label>Моя роль <select><option>А · 🧥 белая куртка</option><option>Б · 🧥 чёрная куртка</option><option>В · 👕 белая футболка</option></select></label> <button type="button" class="button btn secondary" data-start>Спрятать роль</button><p>А · 白外套　 Б · 黑外套　 В · 白色的T恤</p><button class="button" type="button" data-guest="0">А</button> <button class="button" type="button" data-guest="1">Б</button> <button class="button" type="button" data-guest="2">В</button> <p role="status" data-result></p></div>
+<script>(() => {
+  const card = document.currentScript.previousElementSibling;
+  const find = (selector) => card.querySelector(selector);
+  const report = (text) => { find('[data-result]').textContent = text; };
+
+ let target=null;const s=find('select');find('[data-start]').onclick=()=>{target=s.selectedIndex;s.hidden=true;report('Опиши себя: 我穿……。');};
+ card.querySelectorAll('[data-guest]').forEach(b=>b.onclick=()=>{if(target===null){report('Сначала выбери и спрячь роль.');return;}if(Number(b.dataset.guest)!==target){report('Уточни цвет или спроси про куртку.');return;}target=null;s.hidden=false;report('Вы встретились. Поменяйтесь ролями!');});
+
+})();</script>
+</section>
   <section id="stage-6" class="stage" aria-labelledby="title-6" hidden>
     <h2 tabindex="-1" id="title-6">Новое голосовое</h2><p>На слух определи, во сколько приезжает человек. Затем назови цвет куртки.</p>
 
@@ -101,7 +111,7 @@
     <div class="after"><p>После урока</p><a class="button soft" href="2026-12-20-home-outfit.html">Узнай подругу в кино · домашнее задание</a></div>
   </section>
   <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
-  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Сценарий урока · 60 мин</h2><ol><li>8 мин. По новому сообщению проверить 去 и 到. Если время и различие не схвачены, повторить маршрут и оставить на узнавание 衣服 и 穿.</li><li>9 мин. Ввести 衣服、穿、件. 外套 дать как подпись к картинке.</li><li>10 мин. Прослушать два сообщения. Сначала понять цель, затем извлечь одежду и время.</li><li>12 мин. Сверить карточку по двум условиям. Попросить назвать основание по-китайски.</li><li>15 мин. Договориться о встрече и сменить роли. Затем поменять одно условие.</li><li>6 мин. Новый голос и самостоятельный выбор.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+
   <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
 </main>
 <script type="application/json" id="unit-data">{"student":"katya","slug":"2026-12-13-cinema-outfit","kid":false,"stages":[{"questions":[{"ask":"Во сколько она будет в кинотеатре?","options":["14:00","14:30","15:30"],"answer":1,"correct":"Да, 两点半到.","hint":"Переслушай, какое время звучит перед 到.","listen":"k13-recall"}]},{},{"questions":[{"ask":"Как узнать Кэ-кэ?","options":["Чёрная куртка","Белая куртка","Белый шарф"],"answer":1,"correct":"Да, прозвучало 白色的外套.","hint":"Прислушайся к цвету перед 外套.","listen":"k13-girl-a"},{"ask":"Кто приедет позже?","options":["Кэ-кэ","Обе в одно время","Сяоюй"],"answer":2,"correct":"Да, Сяоюй приедет в 14:30.","hint":"Сравни 两点 и 两点半.","listen":"k13-girl-b"}]},{"questions":[{"ask":"Проверь цвет и время.","options":[{"label":"我穿白色的外套。下午三点到。","art":"15:00"},{"label":"我穿黑色的外套。下午三点到。","art":"15:00"},{"label":"我穿白色的外套。下午四点到。","art":"16:00"}],"answer":0,"correct":"Сошлись и цвет, и время. Прочитай фразу вслух.","hint":"Сверь 白色 и 三点 в одной карточке."}]},{},{"questions":[{"ask":"Во сколько приехать встречать?","options":["16:00","14:30","16:30"],"answer":2,"correct":"Верно, 四点半到.","hint":"Слушай число и 半.","listen":"k13-exit"}]}]}</script>
