@@ -39,8 +39,9 @@
     return load()>0;
   }
   function stop(){token++;if(active){clearTimeout(active.watchdog);active.resolve(false);active=null}engine?.cancel()}
-  async function speak(text){
+  async function speak(text, options){
     stop();const myToken=token;
+    const requestedRate=options?.rate;
     if(!await ready()){status='Не удалось включить китайский голос. Выберите другой голос сверху или откройте сайт в Edge.';update();return false}
     if(myToken!==token)return false;
     return new Promise(resolve=>{
@@ -48,7 +49,7 @@
       function run(voice){
         if(myToken!==token){resolve(false);return}
         tried.add(voice.voiceURI);let started=false,settled=false;
-        const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=rate;u.pitch=1;
+        const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=requestedRate===1||requestedRate===.7?requestedRate:rate;u.pitch=1;
         const finish=ok=>{if(settled)return;settled=true;clearTimeout(active?.watchdog);active=null;resolve(ok)};
         const fail=()=>{
           if(settled||myToken!==token)return;settled=true;clearTimeout(active?.watchdog);engine.cancel();

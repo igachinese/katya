@@ -15,6 +15,13 @@ await new Promise(r=>setTimeout(r,10));
 assert.equal(calls[0].text,'你好，卡佳！加油！');
 
 calls=[];
+assert(await speech.speak('不要',{rate:.7}));
+assert.equal(calls[0].rate,.7);
+assert(await speech.speak('回家'));
+assert.equal(calls[1].rate,.65);
+assert.equal(speech.getRate(),.65);
+
+calls=[];
 speech.bind({testButton:mockButton,testPhrase:'你好，丽拉！加油！'});
 testHandler();
 await new Promise(r=>setTimeout(r,10));
