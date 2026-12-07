@@ -19,6 +19,10 @@ const checks = [
   diaries.flatMap(diary => diary.clips.map(([id]) => diary.prefix + "-" + id)),
 ];
 const audio = new Audio();
+const audioDirectory = "media/diary-dec06/";
+const phraseBuffers = new Map();
+let phraseContext;
+let phraseSources = [];
 let playing = null;
 let audioToken = 0;
 
@@ -63,9 +67,15 @@ function hint(parent, label, hanzi, pinyin, explanation) {
 function stop() {
   audioToken++;
   audio.pause();
+  for (const source of phraseSources) {
+    source.onended = null;
+    source.stop();
+    source.disconnect();
+  }
+  phraseSources = [];
   playing?.setAttribute("aria-pressed", "false");
   playing = null;
-  window.LearningSpeech.stop();
+  notice.textContent = "";
 }
 audio.addEventListener("ended", stop);
 window.addEventListener("pagehide", stop);
@@ -76,8 +86,7 @@ async function clip(file, control = null, rate = state.rate === 1 ? 1 : .7) {
   const token = audioToken;
   playing = control;
   playing?.setAttribute("aria-pressed", "true");
-  notice.textContent = "";
-  audio.src = "media/diary-dec06/" + file + ".mp3";
+  audio.src = audioDirectory + file + ".mp3?v=studio";
   audio.playbackRate = rate;
   try { await audio.play(); }
   catch {
@@ -86,20 +95,56 @@ async function clip(file, control = null, rate = state.rate === 1 ? 1 : .7) {
     notice.textContent = "Аудио не загрузилось. Попробуй ещё раз или открой подсказку.";
   }
 }
-function clipButton(parent, file, label = "Слушать") {
-  const control = button(parent, label, () => clip(file, control));
+function clipButton(parent, file, label = "Слушать", rate) {
+  const control = button(parent, label, () => clip(file, control, rate));
   control.setAttribute("aria-pressed", "false");
   return control;
 }
-async function say(text, backup) {
+function loadPhrasePart(file) {
+  if (!phraseBuffers.has(file)) {
+    const request = fetch(audioDirectory + file + ".mp3").then(response => {
+      if (!response.ok) throw new Error("Audio unavailable");
+      return response.arrayBuffer();
+    }).then(data => phraseContext.decodeAudioData(data)).catch(error => {
+      phraseBuffers.delete(file);
+      throw error;
+    });
+    phraseBuffers.set(file, request);
+  }
+  return phraseBuffers.get(file);
+}
+async function playDay(lines, control) {
+  if (playing === control) { stop(); return; }
   stop();
   const token = audioToken;
-  notice.textContent = "";
-  const speech = window.LearningSpeech;
-  if ((speech.available() || !backup) && await speech.speak(text, {rate: .7})) return;
-  if (token !== audioToken) return;
-  if (backup) await clip(backup, null, .7);
-  else notice.textContent = "Китайский голос на этом устройстве недоступен. Прочитай фразы по пиньиню.";
+  playing = control;
+  control.setAttribute("aria-pressed", "true");
+  notice.textContent = "Готовим запись…";
+  try {
+    phraseContext ??= new AudioContext();
+    const [, buffers] = await Promise.all([
+      phraseContext.resume(),
+      Promise.all(lines.map(line => Promise.all(line.map(loadPhrasePart)))),
+    ]);
+    if (token !== audioToken) return;
+    notice.textContent = "";
+    let at = phraseContext.currentTime + .06;
+    for (const line of buffers) {
+      line.forEach((buffer, index) => {
+        const source = phraseContext.createBufferSource();
+        source.buffer = buffer;
+        source.connect(phraseContext.destination);
+        source.start(at);
+        phraseSources.push(source);
+        at += buffer.duration + (index === line.length - 1 ? .33 : .035);
+      });
+    }
+    phraseSources.at(-1).onended = stop;
+  } catch {
+    if (token !== audioToken) return;
+    stop();
+    notice.textContent = "Запись не загрузилась. Попробуй ещё раз.";
+  }
 }
 function stageReady(i) {
   if (i === 3) return state.built;
@@ -145,7 +190,7 @@ function match() {
   const meaningButtons = new Map();
   warmWords.forEach(([word, , , file]) => {
     const control = button(chinese, "", () => {
-      if (state.matched.includes(word)) { say(word, file); return; }
+      if (state.matched.includes(word)) { clip(file, null, .7); return; }
       picked = picked === word ? "" : word;
       message.textContent = picked ? "Найди значение выбранного слова." : "";
       update();
@@ -168,7 +213,7 @@ function match() {
       picked = "";
       update();
       message.textContent = word + " — " + pinyin + " — " + ru + ".";
-      say(word, file);
+      clip(file, null, .7);
     });
     meaningButtons.set(word, control);
   });
@@ -265,7 +310,7 @@ function meals() {
     if (question) {
       const ask = node("p", block, "", "chinese");
       reading(ask, question);
-      if (i === 0) button(block, "Послушать вопрос", () => say(question));
+      clipButton(block, "question", "Послушать вопрос", .7);
       ask.style.display = "inline-block";
       ask.style.marginRight = "8px";
     }
@@ -332,7 +377,8 @@ function personal() {
   const message = status(board);
   const controls = node("div", board, "", "actions");
   let prepared = [];
-  const play = button(controls, "Послушать мой день", () => say(prepared.map(row => row.zh).join("")));
+  const play = button(controls, "Послушать мой день", () => playDay(prepared, play));
+  play.setAttribute("aria-pressed", "false");
   const done = button(controls, "Я прочитала · к итогу", () => {
     state.built = true;
     save();
@@ -351,6 +397,7 @@ function personal() {
       if (kind === "action") select.lang = "zh-CN";
       select.value = state.draft[id] || "";
       select.addEventListener("change", () => {
+        stop();
         state.draft[id] = select.value;
         state.built = false;
         save();
@@ -380,7 +427,8 @@ function personal() {
       const pinyin = (i === 1 ? "Ránhòu wǒ " : "Wǒ ") + clock.py + (i === 0 ? " xiān " : " ") + action[1] + ".";
       zh("p", result, hanzi, "chinese");
       node("p", result, pinyin, "pinyin");
-      prepared.push({zh:hanzi,pinyin});
+      prepared.push([i === 1 ? "builder-then" : "builder-i", "time-" + time,
+        (i === 0 ? "first-" : "action-") + actions.indexOf(action)]);
     });
     play.disabled = done.disabled = false;
   }
