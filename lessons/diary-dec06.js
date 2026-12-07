@@ -37,6 +37,11 @@ function zh(tag, parent, value, cls) {
   item.lang = "zh-CN";
   return item;
 }
+function reading(parent, value) {
+  const ruby = zh("ruby", parent, value, "reading");
+  const phonetic = node("rt", ruby, readings.get(value));
+  phonetic.lang = "zh-Latn";
+}
 function button(parent, label, action, cls = "secondary") {
   const item = node("button", parent, label, cls);
   item.type = "button";
@@ -128,7 +133,7 @@ function navigate(page, focus = true) {
   }
 }
 function match() {
-  heading("Быстрая разминка без подсказок", "Сначала выбери иероглифы, затем значение. При верном ответе слово прозвучит.");
+  heading("Быстрая разминка", "Прочитай слово с пиньинем, затем найди его значение. При верном ответе слово прозвучит.");
   const grid = node("div", board, "", "grid match-grid");
   const chinese = node("div", grid, "", "grid");
   const russian = node("div", grid, "", "grid");
@@ -138,14 +143,15 @@ function match() {
   let picked = "";
   const wordButtons = new Map();
   const meaningButtons = new Map();
-  warmWords.forEach(([word, ru, pinyin, file]) => {
-    const control = button(chinese, word, () => {
+  warmWords.forEach(([word, , , file]) => {
+    const control = button(chinese, "", () => {
       if (state.matched.includes(word)) { say(word, file); return; }
       picked = picked === word ? "" : word;
       message.textContent = picked ? "Найди значение выбранного слова." : "";
       update();
     }, "secondary word");
-    control.lang = "zh-CN";
+    control.dataset.word = word;
+    reading(control, word);
     wordButtons.set(word, control);
   });
   [4,2,5,0,3,1].forEach(i => {
@@ -243,8 +249,11 @@ function meals() {
     const art = node("img", label);
     art.alt = "";
     art.src = "media/homework-daily-routine/" + image + ".webp";
-    zh("b", label, time);
-    const select = selectField(label, id, time + ", выбери приём пищи", mealChoices);
+    const [dayPart, clock] = time.split(" · ");
+    const moment = node("b", label);
+    reading(moment, dayPart);
+    moment.append(" · " + clock);
+    const select = selectField(label, id, time + ", выбери приём пищи", mealChoices.map(wordChoice));
     select.lang = "zh-CN";
     select.value = state.answers[id] || "";
     group.add({id, element: select, expected});
@@ -254,7 +263,8 @@ function meals() {
     const id = "drill-" + i;
     const block = node("div", grammar, "", "drill");
     if (question) {
-      const ask = zh("p", block, question, "chinese");
+      const ask = node("p", block, "", "chinese");
+      reading(ask, question);
       if (i === 0) button(block, "Послушать вопрос", () => say(question));
       ask.style.display = "inline-block";
       ask.style.marginRight = "8px";
@@ -263,11 +273,12 @@ function meals() {
     const options = node("div", block, "", "options");
     const explanation = node("p", block, why, "note");
     const controls = choices.map(value => {
-      const control = button(options, value, () => {
+      const control = button(options, "", () => {
         group.choose(id, value);
         controls.forEach(item => item.setAttribute("aria-pressed", String(item === control)));
       });
-      control.lang = "zh-CN";
+      control.dataset.word = value;
+      reading(control, value);
       control.setAttribute("aria-pressed", String(state.answers[id] === value));
       return control;
     });
@@ -301,8 +312,8 @@ function recordings() {
       clipButton(episode, id);
       hint(episode, "Подсказка", hanzi, pinyin);
       const label = node("label", episode, "", "time");
-      zh("b", label, action);
-      const select = selectField(label, id, name + ", " + action, [expected, ...distractors].sort());
+      reading(node("b", label), action);
+      const select = selectField(label, id, name + ", " + action, [expected, ...distractors].sort().map(timeChoice));
       select.value = state.answers[id] || "";
       group.add({id, element:select, expected});
       select.addEventListener("change", () => group.choose(id, select.value));
@@ -314,7 +325,8 @@ function personal() {
   const grid = node("div", board, "", "grid builder");
   const times = Array.from({length: 38}, (_, i) => {
     const n = i + 10;
-    return [String(n), String(Math.floor(n / 2)).padStart(2, "0") + (n % 2 ? ":30" : ":00")];
+    const label = String(Math.floor(n / 2)).padStart(2, "0") + (n % 2 ? ":30" : ":00");
+    return [String(n), label + " — " + clockPhrase(n).py];
   });
   const result = node("div", board, "", "model");
   const message = status(board);
@@ -331,7 +343,7 @@ function personal() {
     node("h3", cell, "Фраза " + (i + 1));
     for (const [kind, title, opts] of [
       ["time", "Время", times],
-      ["action", "Действие", actions.map(([value]) => [value, value])],
+      ["action", "Действие", actions.map(([value]) => wordChoice(value))],
     ]) {
       const id = kind + "-" + i;
       const label = node("label", cell, title);
@@ -355,6 +367,7 @@ function personal() {
     const rows = [0,1,2].map(i => [Number(state.draft["time-" + i]), actions.find(([zh]) => zh === state.draft["action-" + i])]);
     if (rows.some(([n,a]) => !n || !a)) {
       zh("p", result, "我……先……，然后我……。");
+      node("p", result, "Wǒ… xiān…, ránhòu wǒ…", "pinyin");
       return;
     }
     if (rows[1][0] < rows[0][0] || rows[2][0] < rows[1][0]) {

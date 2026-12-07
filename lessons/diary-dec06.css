@@ -26,6 +26,7 @@ h2 { font-size: clamp(1.55rem,3.8vw,2.1rem); letter-spacing: -.035em; line-heigh
 h3 { font-size: 1.1rem; line-height: 1.25; }
 a { color: var(--accent); text-underline-offset: .2em; }
 [lang="zh-CN"] { font-family: var(--hanzi); }
+.reading rt { font: 650 .67em/1.2 var(--text); }
 .top, #route, #pager, .actions, .options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .top, #pager { justify-content: space-between; }
 .top { color: var(--muted); font-size: .89rem; margin-bottom: 12px; }
@@ -59,6 +60,7 @@ button.solved { color: var(--dark); background: var(--soft); }
 .meals img { display: block; width: 100%; height: 110px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }
 .meals label, .builder label { display: grid; gap: 4px; }
 select { min-width: 0; max-width: 100%; border: 1px solid var(--line); padding: 8px; min-height: 44px; background: var(--card); border-radius: 9px; }
+.episode select, .builder select { width: 100%; }
 .drill, .episode { border-bottom: 1px solid var(--line); padding: 8px 0; }
 .drill { margin: 4px 0 8px; }
 .episode .time { display: grid; gap: 4px; margin: 8px 0; }
