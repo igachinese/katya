@@ -162,7 +162,7 @@
   "Найди числительное прямо перед 个苹果."
  ],
  "missionAction": "Положи в корзину то, что попросили."
-}</script><script src="winter.js"></script><script data-speaking-cycle>
+}</script><script src="market/scene.js"></script><script src="winter.js"></script><script data-speaking-cycle>
 (()=>{
 const [id,icon,label,first,last,stem,py,example,phon,answer,finpy,task,caption,a,b,c,more]=["market", "🛍", "Касса без подсказок", "Купи одно яблоко и спроси цену.", "Купи две бутылки молока и спроси общую цену.", "我要买…，一共多少钱？", "Wǒ yào mǎi …, yígòng duōshao qián?", "我要买一个苹果，多少钱？", "Wǒ yào mǎi yí ge píngguǒ, duōshao qián?", "我要买两瓶牛奶，一共多少钱？", "Wǒ yào mǎi liǎng píng niúnǎi, yígòng duōshao qián?", "Сделай заказ. Кассир называет сумму. Сверь цену и поменяйтесь ролями.", "Корзина", "🍎 2 × 3 ¥", "🥛 2 × 5 ¥", "🍞 1 × 4 ¥", "В кошельке десять юаней. Сколько останется?"]
 const kid=false,tint="#96441e"
@@ -205,8 +205,8 @@ function attach(){
  if(!mount||total<3||at<0)return
  const k=at===0?0:at===total-1?2:at===Math.floor(total/2)?1:-1
  if(k<0){if(host.isConnected)host.remove();return}
- host.dataset.phase=k;if(k!==stage){stage=k;folded=false;draw()}
- if(!mount.contains(host))mount.prepend(host)
+ host.dataset.phase=k;if(k!==stage){stage=k;folded=!!mount.querySelector('.booth');draw()}
+ if(!mount.contains(host)){if(mount.querySelector('.booth'))mount.append(host);else mount.prepend(host)}
 }
 let scheduled=false
 new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;attach()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-current']})
