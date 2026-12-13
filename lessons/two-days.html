@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Слушай дневники Кэ-кэ и Сяоюй и расскажи по-китайски о своём утре и дороге в школу.">
   <title>Два дня, два расписания | Катя</title>
-  <link rel="stylesheet" href="two-days.css?v=studio1">
-  <script type="module" src="two-days.js?v=studio1"></script>
+  <link rel="stylesheet" href="two-days.css?v=oral2">
+  <script type="module" src="two-days.js?v=oral2"></script>
 </head>
 <body>
 <main>
   <nav class="top" aria-label="Навигация урока">
-    <button class="btn secondary" id="pyToggle" aria-pressed="true">Пиньинь ✓</button><a href="../index.html">В кабинет</a><a href="homework-dec06-diaries.html">Домашка</a><button class="btn secondary" type="button" id="lesson-teacher-open">Сценарий урока</button>
+    <a href="../index.html">В кабинет</a><a href="homework-dec06-diaries.html">Домашка</a><button class="btn secondary" type="button" id="lesson-teacher-open">Сценарий урока</button>
   <button id="full">На весь экран</button></nav>
   <h1 class="journey-title">Два дня</h1>
   <nav id="lesson-route" aria-label="Этапы урока" hidden>
@@ -27,7 +27,7 @@
   </header>
   <section class="sheet lesson-block" id="morning" aria-labelledby="morning-title">
     <h2 id="morning-title">Восстанови утро</h2>
-    <p>До записи назови по-китайски хотя бы два действия на картинках. Затем послушай и собери услышанный порядок.</p>
+    <p>Слушай и показывай картинки по порядку. Можно соединить их стрелками в Zoom и назвать вслух.</p>
     <div class="actions"><button class="btn" type="button" data-clip="sequence">Слушать</button><button class="btn secondary" type="button" data-clip="sequence-slow">Медленнее</button></div>
     <div id="sequence-cards" class="photo-grid"></div>
     <ol class="sequence-track" id="sequence-track" aria-label="Выбранный порядок действий"></ol>
@@ -64,10 +64,10 @@
       <p class="status" id="correct-report-status" role="status"></p>
     </form>
     <details class="hint"><summary>Текст сообщения с ошибками</summary><p lang="zh">可可早上六点半起床，下午四点回家。</p></details>
-    <p>Скажи обе фразы вслух. Можно записать их пиньинем.</p>
+    <p>Скажи обе фразы вслух. Можно читать пиньинь.</p>
     <div class="speak-grid">
-      <div class="lesson-cell"><label>Исправление про подъём<input class="lesson-reply" type="text" lang="zh"></label><details class="hint"><summary>Свериться с образцом</summary><p lang="zh">可可早上六点起床。</p></details></div>
-      <div class="lesson-cell"><label>Исправление про возвращение<input class="lesson-reply" type="text" lang="zh"></label><details class="hint"><summary>Свериться с образцом</summary><p lang="zh">可可下午两点半回家。</p></details></div>
+      <div class="lesson-cell"><b class="py">Kěkě zǎoshang … qǐchuáng.</b><details class="hint"><summary>Свериться с образцом</summary><p lang="zh">可可早上六点起床。</p></details></div>
+      <div class="lesson-cell"><b class="py">Kěkě xiàwǔ … huí jiā.</b><details class="hint"><summary>Свериться с образцом</summary><p lang="zh">可可下午两点半回家。</p></details></div>
     </div>
     <details class="hint"><summary>Переслушать дневник Кэ-кэ</summary><button class="btn secondary" type="button" data-clip="schoolday">Послушать</button><p lang="zh">星期一，我早上六点起床，六点半吃早饭。中午十二点吃午饭。下午两点半回家，四点做作业。晚上六点吃晚饭，十点半睡觉。</p></details>
   </section>
@@ -115,16 +115,16 @@
   </section>
   <section class="sheet lesson-block" id="review" aria-labelledby="review-title">
     <h2 id="review-title">Теперь расскажи сама</h2>
-    <p lang="zh" class="listen-line">今天早上，我七点半吃早饭，然后走路去学校。</p>
+    <p lang="zh" class="listen-line">我早上六点半吃早饭，然后坐公共汽车去学校。</p>
     <form id="katya-exit">
       <div class="speak-grid">
-        <label>Во сколько был завтрак?<select id="exit-time"><option value="">Выбрать</option><option>07:00</option><option>07:30</option><option>08:00</option></select></label>
+        <label>Во сколько был завтрак?<select id="exit-time"><option value="">Выбрать</option><option>06:00</option><option>06:30</option><option>07:30</option></select></label>
         <label>Как героиня добралась до школы?<select id="exit-route"><option value="">Выбрать</option><option value="bus">На автобусе</option><option value="walk">Пешком</option><option value="bicycle">На велосипеде</option></select></label>
       </div>
       <button class="btn" type="submit">Сверить понимание</button>
       <p class="status" id="katya-exit-status" role="status"></p>
     </form>
-    <details class="hint"><summary>Проверь, что можешь сказать сама</summary><p>Замени время завтрака и способ добраться. Скажи новую фразу без записи. Что было проще, назвать время или выбрать глагол движения?</p></details>
+    <details class="hint"><summary>Проверь, что можешь сказать сама</summary><p>Замени время завтрака и способ добраться. Скажи новую фразу с опорой на пример. Что было проще, назвать время или выбрать глагол движения?</p></details>
   </section>
   <nav id="lesson-footer" aria-label="Предыдущий и следующий этап" hidden>
     <button class="btn secondary" type="button" id="lesson-back">Назад</button><p id="lesson-count" aria-live="polite"></p>
@@ -133,12 +133,12 @@
   <dialog class="notes" id="lesson-teacher" aria-labelledby="teacher-title">
     <form method="dialog"><button type="submit" class="btn secondary">Закрыть</button></form>
     <h2 id="teacher-title">Сценарий урока</h2>
-    <p><strong>6 минут / разогрев.</strong> Сначала выслушайте рассказ про завтрак и дорогу без исправлений. В финале повторите ту же задачу. Назвать действия по картинкам до записи. Затем пересказать первые два действия с 先 (xiān) и 然后 (ránhòu).</p>
+    <p><strong>6 минут / разогрев.</strong> Катя может говорить, обводить или соединять в Zoom. Вы нажимаете за неё. Сначала выслушайте рассказ про завтрак и дорогу без исправлений. В финале повторите ту же задачу. Назвать действия по картинкам до записи. Затем пересказать первые два действия с 先 (xiān) и 然后 (ránhòu).</p>
     <p><strong>8 минут / дневники.</strong> Первый проход на сравнение, второй на детали. Попросить назвать два отличия целыми фразами.</p>
     <p><strong>7 минут / правки.</strong> Сверить время. В устном ответе принять любую понятную китайскую формулировку с обеими верными деталями.</p>
-    <p><strong>10 минут / транспорт.</strong> Понять сообщение до показа текста. На контрасте отработать 坐、骑、走路.</p>
-    <p><strong>14 минут / интервью.</strong> Покажите ролик один раз. Второй раз выключите звук и попросите Катю озвучить его. Катя описывает своё утро и маршрут, потом меняется ролями. Поменяйте время или маршрут и попросите ещё раз рассказать без модели.</p>
-    <p><strong>5 минут / итог.</strong> Новая фраза на понимание. Зафиксируйте удачный самостоятельный ответ и одну вещь для повтора.</p>
+    <p><strong>10 минут / транспорт.</strong> Разрешите читать пиньинь во время прослушивания. На контрасте отработать 坐 (zuò), 骑 (qí), 走路 (zǒulù).</p>
+    <p><strong>14 минут / интервью.</strong> Дайте Кате управлять повторами и озвучить ролик по пиньиню. Катя описывает своё утро и маршрут, потом меняется ролями. Поменяйте время или маршрут и попросите ещё раз рассказать по образцу.</p>
+    <p><strong>5 минут / итог.</strong> Сверка с репликой из мультфильма. Зафиксируйте удачный самостоятельный ответ и одну вещь для повтора.</p>
   </dialog>
   <noscript><p>Для аудио и интерактивных ответов включи JavaScript.</p></noscript>
 </main>
