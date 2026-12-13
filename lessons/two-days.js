@@ -4,8 +4,8 @@ const unit = 'two-days';
 let player;
 const notice = document.querySelector('#lesson-audio-status');
 function speak(clip) {
-  player?.pause();
-  const current = new Audio(`media/${unit}/studio/${clip}.mp3`);
+  film.pause(); player?.pause();
+  const current = new Audio(`media/${clip.startsWith("short-")?"diary-dec06/"+clip.slice(6):unit+"/studio/"+clip}.mp3`);
   player = current;
   notice.textContent = '';
   current.play().catch(error => {
@@ -72,7 +72,7 @@ function drawRoute() {
   const ready = !!(route && breakfast.value);
   combined.hidden = !ready;
   routePlaceholder.hidden = ready;
-  combined.textContent = ready ? '我早上'+breakfast.value+'吃早饭，然后'+route+'去学校。' : '';
+  combined.textContent = ready ? '我早上'+breakfast.value+'先吃早饭，然后'+route+'去学校。' : '';
 }
 breakfast.addEventListener('change',drawRoute);
 document.addEventListener('click', event => {
@@ -126,7 +126,7 @@ undo.addEventListener('click', () => {
 checkOrder.addEventListener('click', () => {
   const firstWrong = expectedOrder.findIndex((id,index) => id !== chosenOrder[index]);
   checkpoint.textContent = firstWrong === -1
-    ? 'Верно! Перескажи этот день. Начни с 先 и продолжи 然后.'
+    ? 'Верно! Перескажи этот день. Начни с xiān и продолжи ránhòu.'
     : 'Переслушай запись и проверь порядок с шага ' + (firstWrong + 1) + '.';
 });
 drawSequence();
@@ -146,7 +146,7 @@ transportHolder.addEventListener('click', event => {
   const correct = picked.dataset.transport === 'bicycle';
   transportFeedback.textContent = correct
     ? 'На велосипеде. 骑自行车 (qí zìxíngchē) — ехать на велосипеде. А как добираешься ты?'
-    : 'Переслушай фразу после 七点半 и сравни её с подсказкой.';
+    : 'Переслушай фразу после 七点半 (qī diǎn bàn) и сравни её с подсказкой.';
   if (correct) {
     picked.dataset.correct = '';
     picked.closest('.route-task').querySelector('details').open = true;
@@ -195,12 +195,57 @@ function checkTwo(formId, fields, statusId, success) {
 }
 
 checkTwo('#correct-report', [
-  ['#correct-wake','06:00','В дневнике время подъёма звучит перед 起床.'],
-  ['#correct-home','14:30','В дневнике время возвращения звучит перед 回家.'],
+  ['#correct-wake','06:00','В дневнике время подъёма звучит перед 起床 (qǐchuáng).'],
+  ['#correct-home','14:30','В дневнике время возвращения звучит перед 回家 (huí jiā).'],
 ], '#correct-report-status', 'Обе детали верны. Теперь передай исправления по-китайски.');
 checkTwo('#katya-exit', [
-  ['#exit-time','07:30','Прочитай, какое время стоит перед 吃早饭.'],
-  ['#exit-route','walk','Найди действие после 然后.'],
+  ['#exit-time','07:30','Прочитай, какое время стоит перед 吃早饭 (chī zǎofàn).'],
+  ['#exit-route','walk','Найди действие после 然后 (ránhòu).'],
 ], '#katya-exit-status', 'Оба ответа верны. Теперь придумай свою версию и скажи её вслух.');
 
-setupLessonRoute({stopAudio:()=>player?.pause()});
+
+const get=s=>document.querySelector(s)
+const goal='Скажи, во сколько ты завтракаешь и как потом добираешься до школы.'
+get('#morning-title').insertAdjacentHTML('afterend',`<div class="take"><b>Первая попытка · 20 секунд</b><p>${goal} Если забыла слово, покажи жестом. В конце попробуем ещё раз.</p><div id="mix"></div></div>`)
+const pairs=[
+ ['Полдень · 12:00','zhōngwǔ','xiàwǔ','short-noon','中午'],
+ ['Делаю уроки','zuò zuòyè','huí jiā','short-homework','做作业'],
+ ['Ложусь спать','shuìjiào','wǎnshang','short-sleep','睡觉'],
+ ['Возвращаюсь домой','huí jiā','zuò zuòyè','short-return','回家']
+]
+function mix(i){
+ const box=get('#mix')
+ if(i===4){box.innerHTML='<b>Теперь соедини два действия</b><p class="py">Wǒ xiān huí jiā, ránhòu zuò zuòyè.</p>Сначала я возвращаюсь домой, потом делаю уроки. А у тебя так же?';return}
+ const [ru,a,b,file,zh]=pairs[i]
+ box.innerHTML=`<b>Перед выходом · ${i+1}/4</b><p>${ru} · Скажи и выбери</p><div class="options">${(i===0||i===3?[b,a]:[a,b]).map(x=>'<button>'+x+'</button>').join('')}</div><div role="status"></div>`
+ box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+ const status=box.querySelector('[role=status]')
+ if(btn.textContent!==a){status.textContent=['Xiàwǔ — после полудня. Как сказать «полдень»?','Huí jiā — вернуться домой. Ищи действие с zuò.','Wǎnshang — вечер. Нужно действие.','Zuò zuòyè — делать уроки. Как вернуться домой?'][i];return}
+ speak(file);box.querySelectorAll('button').forEach(x=>x.disabled=true)
+ status.innerHTML=`<strong>${zh} · ${a}</strong> <button>Дальше →</button>`
+ status.querySelector('button').onclick=()=>mix(i+1)
+ })
+}
+mix(0)
+document.querySelectorAll('#diary-sources article').forEach((el,i)=>{
+ el.querySelector('details').insertAdjacentHTML('beforebegin','<div class="chunks">'+['am','noon','pm','night'].map((x,j)=>`<button data-clip="short-${i?'xiaoyu':'keke'}-${x}">▶ ${['Утро','Обед','После обеда','Вечер'][j]}</button>`).join('')+'</div>')
+})
+get('#interview-title').insertAdjacentHTML('afterend',`<div class="take"><b>Кинопроба · Другое утро</b><p>Посмотри один раз. Запомни время завтрака и транспорт.</p><video playsinline controls preload="metadata" aria-label="Утро школьницы" src="media/two-days/morning.mp4"></video><button id="dub">Озвучить самой · без звука</button> <button id="original">▶ С голосом</button>
+<details><summary>Сверить реплику</summary><p lang="zh">我早上六点半吃早饭，然后坐公共汽车去学校。</p></details>
+<p>А теперь измени одну деталь. Пусть Игорь угадает, что изменилось.</p></div>`)
+const film=get('.take video')
+film.onplay=()=>player?.pause()
+for(const id of ['dub','original'])get('#'+id).onclick=()=>{film.muted=id==='dub';film.currentTime=0;film.play().catch(()=>notice.textContent='Нажми ▶ на видео.')}
+get('#review').insertAdjacentHTML('beforeend',`<div class="take"><b>Вторая попытка · Закрой образец</b><p>${goal} Соедини действия словами «сначала» и «потом». Задай Игорю встречный вопрос.</p>
+<details><summary>Нужна опора</summary><p>Wǒ zǎoshang … xiān …, ránhòu … qù xuéxiào. Nǐ ne?</p></details>
+<p>Что получилось без помощи?</p>${['Назвала время завтрака','Связала два действия','Сказала, как еду или иду в школу','Спросила собеседника'].map(x=>'<label><input type="checkbox"> '+x+'</label>').join('')}<div role="status" id="reflect"></div></div>`)
+get('#review').onchange=()=>{const n=document.querySelectorAll('#review input:checked').length;get('#reflect').textContent=n===4?'Попробуй ещё раз с другим временем.':n?'Выбери один оставшийся пункт и попробуй ещё раз.':''}
+const vocab='坐公共汽车:zuò gōnggòng qìchē|骑自行车:qí zìxíngchē|去学校:qù xuéxiào|走路:zǒulù|星期一:xīngqīyī|星期六:xīngqīliù|今天:jīntiān|可可:Kěkě|小雨:Xiǎoyǔ|早上:zǎoshang|中午:zhōngwǔ|下午:xiàwǔ|晚上:wǎnshang|起床:qǐchuáng|吃早饭:chī zǎofàn|吃午饭:chī wǔfàn|吃晚饭:chī wǎnfàn|回家:huí jiā|做作业:zuò zuòyè|睡觉:shuìjiào|然后:ránhòu|怎么:zěnme|十二:shí’èr|十:shí|两:liǎng|三:sān|四:sì|六:liù|七:qī|八:bā|九:jiǔ|点:diǎn|半:bàn|几:jǐ|我:wǒ|你:nǐ|先:xiān|坐:zuò|骑:qí'.split('|').map(v=>v.split(':'))
+function py(str){for(const [zh,p] of vocab)str=str.replaceAll(zh,p+' ');return str.replace(/ *，/g,', ').replace(/ *。/g,'. ').replace(/ *？/g,'? ').trim()}
+document.querySelectorAll('p[lang=zh],span[lang=zh],th b[lang=zh]').forEach(el=>{
+ const hint=document.createElement(el.tagName==='SPAN'?'span':'small');hint.className='py';hint.lang='zh-Latn';el.after(hint)
+ const update=()=>{hint.textContent=' '+py(el.textContent);hint.hidden=!el.textContent}
+ update();new MutationObserver(update).observe(el,{childList:true})
+})
+get('#pyToggle').onclick=e=>{const off=document.body.classList.toggle('no-py');e.currentTarget.textContent=off?'Показать пиньинь':'Пиньинь ✓';e.currentTarget.setAttribute('aria-pressed',String(!off))}
+setupLessonRoute({stopAudio:()=>{player?.pause();film.pause()}})
