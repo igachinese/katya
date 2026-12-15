@@ -359,6 +359,12 @@ page('road','Как Сяоюй едет в школу?',null,get('#road > p'),ge
 get('#road > h3').hidden=true
 page('road','Три способа добраться',null,get('#road > p'),get('#road > .actions'))
 all('#road .panel:last-child button').forEach(b=>b.prepend(Object.assign(document.createElement('img'),{src:'media/two-days/transport-'+b.dataset.clip+'.webp',alt:''})))
+page('road','Как сказать, на чём ты едешь?',null,
+ txt('Сначала скажи «я», потом назови способ передвижения и в конце — куда ты идёшь или едешь.'),
+ elem('div','model','<p lang="zh">我 <b>坐公共汽车</b> 去学校。</p><p class="py">Wǒ zuò gōnggòng qìchē qù xuéxiào.</p>Я еду в школу на автобусе.'),
+ txt('Замени выделенную часть. Сначала поезжай на велосипеде, потом пойди пешком.'),
+ elem('div','model','<p lang="zh">骑自行车 · 走路</p><p class="py">qí zìxíngchē · zǒulù</p>'),
+ clip('roadq','Послушай вопрос и ответь сама'))
 const movie=get('#interview .take')
 movie.querySelector('b').hidden=true
 page('interview','Озвучь утро героини',null,movie)

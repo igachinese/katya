@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const get=q=>document.querySelector(q),d=JSON.parse(get('#dashboard-data').textContent),s=d.student,assets='assets/desk/',base=''
-const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Два голосовых дневника','Во сколько встают Кэ-кэ и Сяоюй? Дослушай записи и собери свой день.','Слушать дневники','lessons/homework-dec06-diaries.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя сама догадалась, как сказать «обед» и «ужин» по образцу слова «завтрак». На слух определила время подъёма обеих девочек.','Попросите Катю рассказать, что она делает сначала и что потом. Подойдут три короткие фразы.',[['Два дня и транспорт','Продолжение урока','lessons/two-days.html'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
+const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Два голосовых дневника','Во сколько встают Кэ-кэ и Сяоюй? Дослушай записи и собери свой день.','Слушать дневники','lessons/homework-dec06-diaries.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя уже сама строила фразы о своём дне. Успели пройти почти весь план. Транспорт начнём 20 декабря.','Попросите Катю назвать время подъёма и завтрака. В домашнем задании есть лист для печати.',[['Как добраться до школы?','20 декабря · Транспорт','lessons/two-days.html#road'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
 const host=document.createElement('student-desk'),ui=host.attachShadow({mode:'open'}),$=q=>ui.querySelector(q)
 host.className=s
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -22,7 +22,7 @@ const plural=n=>n===1?' урок':n>=2&&n<=4?' урока':' уроков'
 const assigned=next?.[0]===d.lesson_date.slice(0,10)
 const link=get('#new-student-lesson a')?.getAttribute('href')
 if(link&&link!==cards[0][2])cards[0]=[get('#new-student-lesson h2')?.textContent||'Материалы','Урок',link]
-const current=last[0]===({katya:'2026-12-06',lera:'2026-12-09',askarchinese:'2026-12-07'})[s]
+const current=last[0]===({katya:'2026-12-13',lera:'2026-12-09',askarchinese:'2026-12-07'})[s]
 const summary=current?report:last[1],tip=current?advice:'Откройте свежий отчёт с рекомендациями преподавателя.'
 let sel=(next||last)[0],month=date(sel);month.setDate(1)
 const icon=k=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',play:'M6 4l13 8-13 8z',go:'M4 12h16m-7-7 7 7-7 7',check:'M4 12l5 5L20 6'})[k]+'"/></svg>'
@@ -118,7 +118,7 @@ function heroView(done){
 }
 const lessons={
  askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html'},
- katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html'},
+ katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html','12-13':'lessons/two-days.html','12-20':'lessons/two-days.html#road'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
 const lessonFor=x=>x?.startsWith('2026-')&&lessons[x.slice(5)]
@@ -128,7 +128,7 @@ function add(url,title,type){
  catalog.set(url,{title:title.trim(),type})
 }
 add(cards[0][2],cards[0][0],'Уроки')
-add(get('#homework a')?.getAttribute('href'),get('#homework label')?.textContent||'Задание','Домашки')
+add('lessons/my-day.pdf','Мой день · лист для печати','Домашки')
 add('trainer.html','Слова, аудирование и прописи','Тренажёры')
 add('life-stories.html','Китайский в жизни','Тренажёры')
 const more={
@@ -513,15 +513,17 @@ function room(hero){
 }
 function runScene(){
  const shell=$('.theatre'),copy=$('.hero .copy'),dock=$('.console'),a=getScene()
- const direct=copy.querySelector('a').cloneNode(true)
- const taskTitle=copy.querySelector('h2').textContent
- const short=copy.querySelector('.tag').textContent
  const original=copy.innerHTML
  const live=next&&Date.now()>=startOf(next[0])-900000
- $('.after').innerHTML='<div><small>'+escape(short)+'</small><h2>'+escape(taskTitle)+'</h2></div>'
- $('.after').append(direct)
- const hwLink=document.createElement('a');hwLink.href='#homework';hwLink.className='checktask';hwLink.textContent='Отметить домашку'
- $('.after div').append(hwLink)
+ const required=[...document.querySelectorAll('.task-check:not([data-optional=true])')]
+ const count=required.filter(b=>b.checked).length
+ const ready=count===required.length
+ const banner=document.createElement('a')
+ banner.className='home-assignment'
+ banner.href='#homework'
+ banner.innerHTML='<div><strong>'+(ready?'Домашнее задание выполнено ✓':'Активное домашнее задание')+'</strong><span>Моё утро · Две фразы и лист для печати</span></div><b>'+(ready?'Повторить':count?'Продолжить':'Открыть домашку')+' →</b>'
+ shell.before(banner)
+ $('.after').hidden=true
  let seq=0
  const reveal=()=>requestAnimationFrame(()=>{if(dock.getBoundingClientRect().bottom>innerHeight-90)dock.scrollIntoView({block:'end'})})
  const save=()=>{try{localStorage.setItem(sceneKey,JSON.stringify(a))}catch{$('.result').textContent='Браузер не сохраняет ответы. Можно продолжить здесь.'}}
@@ -640,7 +642,7 @@ mode.textContent='body.fresh{display:block!important;background:#f5f6f8!importan
 mode.textContent+='student-desk #homework,student-desk #parents,student-desk #progress,student-desk #subscription-history{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere} student-desk .card{border-radius:22px;box-shadow:0 6px 26px #15273a09} student-desk #parents .legacy{max-width:100%;overflow:auto} student-desk .table-scroll{overflow:auto} student-desk .btn{white-space:normal} student-desk #homework{margin:0} student-desk .voice-settings select{max-width:100%}'
 document.head.append(mode)
 const css=document.createElement('link')
-css.rel='stylesheet';css.href=assets+'desk.css?v=17'
+css.rel='stylesheet';css.href=assets+'desk.css?v=20'
 const panel=document.createElement('div')
 panel.className='desk'
 panel.innerHTML='<a class="skipDesk" href="#content">К содержанию</a><header><div class="wrap"><div id="brand"><b lang="zh">中</b><a href="#home">Мой китайский</a></div><nav><a href="#home">Главная</a><a href="#dates">Календарь</a><a href="#family">Родителям</a></nav><button id="avatar" aria-label="Подсказка от друга">'+companion()+'</button><div id="bubble" role="status" hidden></div></div></header><main id="content" class="wrap" tabindex="-1"></main><footer class="wrap"><a href="#trainers">Материалы</a><button id="motion"></button></footer>'
@@ -702,7 +704,7 @@ function familyExtras(panes){
  }
  const assignments={
  askarchinese:{'2026-11-29':'lessons/homework-worksheet-nov29.html','2026-12-07':'lessons/homework-dec13-detective.html'},
- katya:{'2026-12-06':'lessons/homework-dec06-diaries.html'},
+ katya:{'2026-12-13':'#homework','2026-12-06':'lessons/homework-dec06-diaries.html'},
  lera:{'2026-11-20':'hsk2-tickets-homework.html','2026-12-02':'lessons/media/school-mystery/worksheet-2026-12-02.pdf','2026-12-04':'lessons/homework-pharmacy.html','2026-12-09':'lessons/2026-12-11-notebook-fix.html'}
  }[s]
  const journal=document.createElement('div')
