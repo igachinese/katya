@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>До звонка · Катя</title>
-<link rel="stylesheet" href="route.css?v=16"><link rel="stylesheet" href="practice.css?v=16">
-<body><header><button onclick="menu()" id="chapter">Главы</button><span id="part"></span><button onclick="teacher()">План</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="Полный экран">⛶</button></header>
+<link rel="stylesheet" href="route.css?v=17"><link rel="stylesheet" href="practice.css?v=17">
+<body><header><button onclick="menu()" id="chapter">Главы</button><span id="part"></span><button id="py" aria-pressed="false" onclick="togglePy()">Пиньинь</button><button id="sounds" onclick="sounds()">Звуки</button><button onclick="teacher()">План</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()" aria-label="Полный экран">⛶</button></header>
 <main id="stage"></main>
 <footer><button id="back" onclick="jump(S.i-1)">Назад</button><span id="load" role="status">Загружаем…</span><button class="hot" id="next" onclick="jump(S.i+1)">Дальше</button></footer>
 <dialog id="popup"></dialog>
-<script src="scenes.js?v=16"></script><script src="practice.js?v=16"></script><script src="route.js?v=16"></script></body></html>
+<script src="scenes.js?v=17"></script><script src="practice.js?v=17"></script><script src="route.js?v=17"></script></body></html>

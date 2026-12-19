@@ -11,7 +11,7 @@
  ['骑 · qí · ехать верхом или на велосипеде','Кто и когда → как → куда.','我八点骑自行车去学校。','Wǒ bā diǎn qí zìxíngchē qù xuéxiào.'],
  ['公共汽车 · gōnggòng qìchē · автобус','我坐…','我坐公共汽车去学校。','Wǒ zuò gōnggòng qìchē qù xuéxiào.'],
  ['怎么 · zěnme · как','你怎么…？','你怎么去学校？','Nǐ zěnme qù xuéxiào?'],
- ['回家 · huí jiā · возвращаться домой','我下午…点…回家。','我下午四点走路回家。','Wǒ xiàwǔ sì diǎn zǒulù huí jiā.']
+ ['回家 · huí jiā · возвращаться домой','我下午…点…回家。','我下午四点走路回家，然后做作业。','Wǒ xiàwǔ sì diǎn zǒulù huí jiā, ránhòu zuò zuòyè.']
  ]
  const parts=[['去学校','qù xuéxiào'],['八点','bā diǎn'],['我','wǒ'],['骑自行车','qí zìxíngchē']]
  function view(i){
@@ -53,7 +53,7 @@
   const hint=()=>support('practice'+i,2)
   let sound=''
   p.msg=''
-  if(act==='py'){hint();p.msg=b.textContent+' · '+b.dataset.sound}
+  if(act==='py'){hint();p.msg=b.innerText.split(' · ')[0].replace(/[^一-鿿]/g,'')+' · '+b.dataset.sound}
   if(act.startsWith('hear')){p.listened??=[];if(p.listened.includes(k))support('practice'+i,1);else p.listened.push(k);p.heard=k;sound=ways[k][0]}
   if(act==='minus'||act==='plus')p.clock=(p.clock+(act==='minus'?47:1))%48
   if(act.startsWith('add'))p.order.push(k)
@@ -72,7 +72,7 @@
   if(act==='hide'){p.hint=0;p.shown=false}
   save()
   const main=el.closest('main'),y=main.scrollTop
-  el.outerHTML=view(i)
+  el.outerHTML=view(i);annotate(main.querySelector(".trip"))
   main.scrollTop=y
   if(sound)playFile('../media/two-days/studio/'+sound+'.mp3')
  })

@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const get=q=>document.querySelector(q),d=JSON.parse(get('#dashboard-data').textContent),s=d.student,assets='assets/desk/',base=''
-const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Два голосовых дневника','Во сколько встают Кэ-кэ и Сяоюй? Дослушай записи и собери свой день.','Слушать дневники','lessons/homework-dec06-diaries.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя уже сама строила фразы о своём дне. Успели пройти почти весь план. Транспорт начнём 20 декабря.','Попросите Катю назвать время подъёма и завтрака. В домашнем задании есть лист для печати.',[['До звонка','20 декабря · Транспорт','lessons/route/index.html?v=16'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
+const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Два голосовых дневника','Во сколько встают Кэ-кэ и Сяоюй? Дослушай записи и собери свой день.','Слушать дневники','lessons/homework-dec06-diaries.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя уже сама строила фразы о своём дне. Успели пройти почти весь план. Транспорт начнём 20 декабря.','Попросите Катю назвать время подъёма и завтрака. В домашнем задании есть лист для печати.',[['До звонка','20 декабря · Транспорт','lessons/route/index.html?v=17'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
 const host=document.createElement('student-desk'),ui=host.attachShadow({mode:'open'}),$=q=>ui.querySelector(q)
 host.className=s
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -118,7 +118,7 @@ function heroView(done){
 }
 const lessons={
  askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html'},
- katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html','12-13':'lessons/two-days.html','12-20':'lessons/route/index.html?v=16'},
+ katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html','12-13':'lessons/two-days.html','12-20':'lessons/route/index.html?v=17'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
 const lessonFor=x=>x?.startsWith('2026-')&&lessons[x.slice(5)]
