@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const get=q=>document.querySelector(q),d=JSON.parse(get('#dashboard-data').textContent),s=d.student,assets='assets/desk/',base=''
-const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Два голосовых дневника','Во сколько встают Кэ-кэ и Сяоюй? Дослушай записи и собери свой день.','Слушать дневники','lessons/homework-dec06-diaries.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя уже сама строила фразы о своём дне. Успели пройти почти весь план. Транспорт начнём 20 декабря.','Попросите Катю назвать время подъёма и завтрака. В домашнем задании есть лист для печати.',[['До звонка','20 декабря · Транспорт','lessons/route/index.html?v=17'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
+const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Катя','Мой школьный автобус','Собери фразы о своём утре.','Начать домашку','lessons/homework-schoolbus.html','中午','zhōngwǔ','полдень','10:00 Чикаго / 19:00 МСК',4,'Катя узнала в сообщении велосипед и с подсказками строила фразы о дороге в школу. Разобрали школьный автобус 校车 (xiàochē). Остановились на этапе 8 из 15.','Попросите Катю назвать время завтрака и рассказать, как она едет в школу. Дайте ей сначала попробовать без образца.',[['До звонка','27 декабря · С этапа 8','lessons/route/index.html?v=18&resume=8'],['Который час?','Практика времени','time-trainer.html'],['Мои слова','Тренажёр','trainer.html']]]
 const host=document.createElement('student-desk'),ui=host.attachShadow({mode:'open'}),$=q=>ui.querySelector(q)
 host.className=s
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -22,7 +22,7 @@ const plural=n=>n===1?' урок':n>=2&&n<=4?' урока':' уроков'
 const assigned=next?.[0]===d.lesson_date.slice(0,10)
 const link=get('#new-student-lesson a')?.getAttribute('href')
 if(link&&link!==cards[0][2])cards[0]=[get('#new-student-lesson h2')?.textContent||'Материалы','Урок',link]
-const current=last[0]===({katya:'2026-12-13',lera:'2026-12-09',askarchinese:'2026-12-07'})[s]
+const current=last[0]===({katya:'2026-12-20',lera:'2026-12-09',askarchinese:'2026-12-07'})[s]
 const summary=current?report:last[1],tip=current?advice:'Откройте свежий отчёт с рекомендациями преподавателя.'
 let sel=(next||last)[0],month=date(sel);month.setDate(1)
 const icon=k=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',play:'M6 4l13 8-13 8z',go:'M4 12h16m-7-7 7 7-7 7',check:'M4 12l5 5L20 6'})[k]+'"/></svg>'
@@ -109,7 +109,7 @@ function heroView(done){
  const url=get('#homework a[href]')?.getAttribute('href'),fresh=url===hw
  const soon=next&&Date.now()>=startOf(next[0])-15*60000
  const zoom=get('.lesson-card a[href^="https://"][href*="zoom"]')?.getAttribute('href')
- let [tag,h,p,u,b]=fresh?[s==='lera'?'Тетрадь / 10–12 мин':s==='katya'?'Домашка / 8–10 мин':'Домашняя игра / 8–12 мин',headline,sub,url,cta]:['Домашняя работа','Пора заниматься','Посмотри, что нужно сделать к уроку.','#homework','К заданиям']
+ let [tag,h,p,u,b]=fresh?[s==='lera'?'Тетрадь / 10–12 мин':s==='katya'?'Домашка / 10–12 мин':'Домашняя игра / 8–12 мин',headline,sub,url,cta]:['Домашняя работа','Пора заниматься','Посмотри, что нужно сделать к уроку.','#homework','К заданиям']
  if(done)[tag,h,p,u,b]=['Задание отмечено','Отличная работа!','Хочешь ещё раз пройти сложные слова?','trainer.html','Повторить слова']
  if(assigned&&next[0]===today&&!soon)[tag,h,p,u,b]=['Сегодня / '+d.duration+' минут',cards[0][0],clock,cards[0][2],'Открыть урок']
  if(soon)[tag,h,p,u,b]=['Встреча с Игорем','Пора на урок',clock,zoom||'#zoom-instructions',zoom?'Войти в Zoom':'Как подключиться']
@@ -118,7 +118,7 @@ function heroView(done){
 }
 const lessons={
  askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html'},
- katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html','12-13':'lessons/two-days.html','12-20':'lessons/route/index.html?v=17'},
+ katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html','12-13':'lessons/two-days.html','12-20':'lessons/route/index.html?v=18','12-27':'lessons/route/index.html?v=18&resume=8'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
 const lessonFor=x=>x?.startsWith('2026-')&&lessons[x.slice(5)]
@@ -128,6 +128,7 @@ function add(url,title,type){
  catalog.set(url,{title:title.trim(),type})
 }
 add(cards[0][2],cards[0][0],'Уроки')
+add('lessons/homework-schoolbus.html','Мой школьный автобус','Домашки')
 add('lessons/my-day.pdf','Мой день · лист для печати','Домашки')
 add('trainer.html','Слова, аудирование и прописи','Тренажёры')
 add('life-stories.html','Китайский в жизни','Тренажёры')
@@ -520,8 +521,8 @@ function runScene(){
  const ready=count===required.length
  const banner=document.createElement('a')
  banner.className='home-assignment'
- banner.href='#homework'
- banner.innerHTML='<div><strong>'+(ready?'Домашнее задание выполнено ✓':'Активное домашнее задание')+'</strong><span>Моё утро · Две фразы и лист для печати</span></div><b>'+(ready?'Повторить':count?'Продолжить':'Открыть домашку')+' →</b>'
+ banner.href='lessons/homework-schoolbus.html'
+ banner.innerHTML='<div><strong>'+(ready?'Домашнее задание выполнено ✓':'Активное домашнее задание')+'</strong><span>Мой школьный автобус · 10–12 минут</span></div><b>'+(ready?'Повторить':count?'Продолжить':'Открыть домашку')+' →</b>'
  shell.before(banner)
  $('.after').hidden=true
  let seq=0
@@ -704,7 +705,7 @@ function familyExtras(panes){
  }
  const assignments={
  askarchinese:{'2026-11-29':'lessons/homework-worksheet-nov29.html','2026-12-07':'lessons/homework-dec13-detective.html'},
- katya:{'2026-12-13':'#homework','2026-12-06':'lessons/homework-dec06-diaries.html'},
+ katya:{'2026-12-20':'lessons/homework-schoolbus.html','2026-12-13':'lessons/my-day.pdf','2026-12-06':'lessons/homework-dec06-diaries.html'},
  lera:{'2026-11-20':'hsk2-tickets-homework.html','2026-12-02':'lessons/media/school-mystery/worksheet-2026-12-02.pdf','2026-12-04':'lessons/homework-pharmacy.html','2026-12-09':'lessons/2026-12-11-notebook-fix.html'}
  }[s]
  const journal=document.createElement('div')

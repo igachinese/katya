@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Вместе в школу · Катя</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#183f3b;font:clamp(17px,2vw,22px)/1.5 "Segoe UI",sans-serif}header,footer{margin:1rem auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem}body{width:min(94%,1100px);margin:auto}main{display:grid;grid-template-columns:37% 1fr;min-height:68vh;overflow:hidden;border-radius:26px;background:#fffdf9;border:1px solid #e8dfcb}
+aside{background:url(route/1.webp) center center/cover}article{padding:clamp(18px,3vw,48px);align-self:center;min-width:0}h1{font:600 clamp(2rem,4vw,3rem)/1.06 Georgia,serif;margin:.5rem 0}p{margin:.65em 0}button,summary{font:600 .94em/1.3 inherit;cursor:pointer}button{font-family:inherit;font-weight:600;font-size:.95em;border:1px solid #c9cabb;border-radius:15px;padding:.7rem 1rem;min-height:48px;color:inherit;background:#fffdf9}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:#a2391d}.hot{background:#a2391d;color:white}button[aria-pressed=true]{background:#e2eee8;border-color:#1d6b59}div{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}.pics{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0}.pics button{padding:.3rem;font-size:.8rem}img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:10px}summary{cursor:pointer;color:#965034}details{margin:.75rem 0}output{font:bold 2.2rem Georgia}small{font-size:.82rem}strong{color:#8e381c}[lang=zh]{font:1.45rem/1.5 "Microsoft YaHei",sans-serif}#msg{font-weight:600;color:#775026}header{font-weight:600}progress{accent-color:#aa481f;width:26%}
+@media(max-width:740px){main{display:block;min-height:0}aside{height:20vh;background-position:center 42%}footer{flex-wrap:wrap}article{padding:1rem}.pics button{font-size:.73rem}}
+</style>
+<header><a style="color:inherit" href="../index.html#homework">В кабинет</a> · Катя<progress max="4" value="0"></progress></header><main><aside></aside><article id="work"></article></main>
+<footer><button id="prev" onclick="move(-1)">Назад</button><small id="pos"></small><button class="hot" id="next" onclick="move(1)">Дальше</button></footer>
+<small id="persist">Отметки сохраняются только в этом браузере.</small> <button onclick="if(confirm('Начать домашку сначала?')){s=empty();try{localStorage.setItem(flag,'false')}catch{}draw()}">Сначала</button>
+<audio id="clip"></audio>
+<script>
+const $=q=>document.querySelector(q),key='katya.schoolbus.20',flag='chinese-homework:katya:route20'
+const empty=()=>({i:0,heard:0,a:false,order:[],count:0,help:false,r:'',b:false,c:false})
+let s=empty()
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));if(s.i===4)localStorage.setItem(flag,'true')}catch{$('#persist').textContent='Не закрывай страницу до конца задания.'}}
+const ways=['bus','walk','bicycle'],labels=['Автобус','Пешком','Велосипед']
+const tasks=[
+ ['Я завтракаю в половине восьмого утра.',['吃早饭','七点半','我','早上'],['chī zǎofàn','qī diǎn bàn','wǒ','zǎoshang'],['2310','3120','3210']],
+ ['Я еду в школу на школьном автобусе в восемь.',['去学校','坐校车','八点','我'],['qù xuéxiào','zuò xiàochē','bā diǎn','wǒ'],['3210','2310']],
+ ['Я иду в школу пешком в половине девятого.',['八点半','去学校','我','走路'],['bā diǎn bàn','qù xuéxiào','wǒ','zǒulù'],['2031','0231']]]
+const recordings={walk:'media/two-days/studio/walk.mp3',bicycle:'media/two-days/studio/bicycle.mp3',roadq:'media/two-days/studio/roadq.mp3'};const pictures=['media/two-days/transport-bus.webp','media/two-days/transport-walk.webp','media/two-days/transport-bicycle.webp'];function listen(name,rate=1){
+ const a=$('#clip'),first=s.i===0
+ a.src=recordings[name];a.playbackRate=rate
+ a.onended=()=>{if(first&&s.i===0){s.heard++;save();msg('Теперь выбери картинку.')}}
+ a.play().catch(()=>msg('Попробуй включить запись ещё раз.'))
+}
+function msg(t){$('#msg').textContent=t}
+function choose(j){if(!s.heard)return msg('Сначала дослушай ответ.');s.a=j===1;draw();if(!s.a)msg('Послушай ещё раз. Как звучит начало фразы?')}
+function move(n){s.i+=n;draw();scrollTo(0,0)}
+function build(){
+ const [ru,z,p]=tasks[s.count]
+ return '<small>Фраза '+(s.count+1)+' из 3</small><h1>Собери по словам</h1><p>'+ru+'</p><p>Нажимай блоки по порядку. Прочитай вслух.</p><div>'+z.map((w,j)=>'<button lang="zh" '+(s.order.includes(j)?'disabled':'')+' onclick="s.order.push('+j+');draw()">'+w+'</button>').join('')+'</div><p lang="zh" style="border-bottom:2px solid #d6ccb9;min-height:2em">'+s.order.map(j=>z[j]).join(' ')+'</p><details ontoggle="if(this.open){s.help=true;save()}"><summary>Пиньинь блоков</summary>'+z.map((w,j)=>w+' · '+p[j]).join('<br>')+'</details><div><button onclick="s.order.pop();draw()">Убрать слово</button><button class="hot" onclick="check()">Проверить</button></div>'
+}
+function check(){
+ if(!tasks[s.count][3].includes(s.order.join('')))return msg('Проверь время перед действием. Утро ставим перед часами. Для пути сначала скажи как, затем куда.')
+ if(++s.count===3)s.c=true;s.order=[];draw()
+}
+function draw(){
+ save();$('#clip').pause()
+ const i=s.i
+ $('#pos').textContent=i===4?'Итоги':(i+1)+' из 4'
+ $('progress').value=[s.a,s.b,s.c,s.r].filter(Boolean).length
+ $('#prev').disabled=!i;$('#next').hidden=i===4;$('#next').disabled=![s.a,s.b,s.c,s.r][i]
+ $('#next').textContent=i===3?'К итогам':'Дальше'
+ $('#work').innerHTML=[
+ `<small>10–12 минут · можно в два подхода</small><h1>Как Сяоюй добирается до школы?</h1><p>Послушай и выбери, как она добирается сегодня.</p><div><button class="hot" onclick="listen('walk')">Послушать</button><button onclick="listen('walk',.75)">Медленнее</button></div><div class="pics">${ways.map((x,j)=>'<button onclick="choose('+j+')"><img src="'+pictures[j]+'" alt="">'+labels[j]+'</button>').join('')}</div>${s.a?'<p>Верно! 走路 · zǒulù · пешком. Повтори всю фразу.</p>':''}`,
+ `<small>Читаем и повторяем</small><h1>А ты едешь?</h1><p lang="zh">我坐校车去学校。</p><details><summary>Пиньинь</summary>Wǒ zuò xiàochē qù xuéxiào.</details><p>校车 xiàochē — школьный автобус. Прочитай по частям и соедини в одну фразу. Что изменится, если поедешь на велосипеде?</p><button onclick="listen('bicycle')">Послушать про велосипед</button><details><summary>Сложное сочетание</summary>骑 qí → 自行车 zìxíngchē → 骑自行车 qí zìxíngchē. Короткая пауза после 骑. В xíng окончание как в английском sing.</details><p>Выбери начало для школьного автобуса.</p><div><button onclick="msg('骑 qí подходит к велосипеду. Попробуй ещё.')">骑 qí</button><button onclick="s.b=true;draw()">坐 zuò</button></div>${s.b?'Верно. 坐校车 · zuò xiàochē.':''}`,
+ s.c?'<h1>Три фразы собраны</h1><p>Теперь изменим время.</p><button onclick="s.c=false;s.count=0;draw()">Собрать заново</button>':build(),
+ `<h1>Ответь за себя</h1><button class="hot" onclick="listen('roadq')">Вопрос Сяоюй</button><p>Назови своё время завтрака. Скажи, во сколько и как ты едешь в школу. Можно сказать две короткие фразы.</p><details ontoggle="if(this.open){s.seen=true;s.r='';save();$('#next').disabled=true;$('#alone').disabled=true}"><summary>Пример после попытки</summary>我七点吃早饭。<br>Wǒ qī diǎn chī zǎofàn.<br>我八点坐校车去学校。<br>Wǒ bā diǎn zuò xiàochē qù xuéxiào.<p>Закрой пример и измени время.</p></details><div>${['Сказала сама','С опорой','Попробую на уроке'].map((x,j)=>'<button '+(!j?'id="alone" '+(s.seen?'disabled':''):'')+' aria-pressed="'+(s.r===x)+'" onclick="s.r=this.textContent;draw()">'+x+'</button>').join('')}</div>`,
+ '<h1>Твой маршрут</h1><p>Три фразы собраны. Устный ответ · '+s.r+'</p><p>На уроке расскажи о своём утре без листа. Вместе проверим порядок слов.</p>'][i]+'<p id="msg" role="status"></p>'
+}
+draw()
+
+</script></html>

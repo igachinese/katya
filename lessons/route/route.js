@@ -117,4 +117,8 @@ function sounds(){stopMedia();
  <div class="row"><button onclick="playFile('../media/two-days/studio/bus.mp3')">Автобус</button><button onclick="playFile('../media/two-days/studio/walk.mp3')">Пешком</button></div>`,false)
 }
 
+if(new URLSearchParams(location.search).get('resume')==='8'){
+ S.i=7
+ history.replaceState(null,'',location.pathname+'?v=18')
+}
 render();loadMedia()
