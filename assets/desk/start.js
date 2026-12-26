@@ -33,7 +33,7 @@ lera:[['女孩','nǚhái','девочка','school-mystery/word-girl'],['奶奶'
 }
 const pool=[[firstWord,firstPy,firstRu],...sets[s]]
 const [word,py,ru,clip]=pool[Math.abs(Math.round((Date.parse(today)-Date.parse('2026-12-12'))/86400000))%pool.length]
-const label=e=>e[2]==='done'?'Проведено':e[2]==='postponed'?'Перенос':e[2]==='cancelled'?'Отмена или перенос':(+startOf(e[0])+d.duration*60000<Date.now())?'Статус уточняется':'По плану'
+const label=e=>e[0]==='2026-12-27'?'Каникулы':e[2]==='done'?'Проведено':e[2]==='postponed'?'Перенос':e[2]==='cancelled'?'Отмена или перенос':(+startOf(e[0])+d.duration*60000<Date.now())?'Статус уточняется':'По плану'
 const audio=new Audio(assets+'listen.mp3')
 function calendar(){
  let start=(month.getDay()+6)%7,days=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),out=''
@@ -42,7 +42,7 @@ function calendar(){
  out+='<button data-id="'+id+'" class="'+(e?e[2]:'')+(id===today?' today':'')+'" aria-label="'+fmt(date(id))+(e?', '+label(e):'')+'" aria-pressed="'+(id===sel)+'" style="'+(i===1?'grid-column:'+(start+1):'')+'">'+i+'</button>'
  }
  const e=events.find(j=>j[0]===sel)
- $('.cal').innerHTML='<div class="row"><h2>'+fmt(month,{month:'long'})+' '+month.getFullYear()+'</h2><button aria-label="Предыдущий месяц" id="prev">'+icon('left')+'</button><button aria-label="Следующий месяц" id="next">'+icon('right')+'</button></div><div class="grid">'+'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>'<small>'+x+'</small>').join('')+out+'</div><div class="detail"><strong>'+fmt(date(sel))+' / '+(e===next&&next?'Ближайший урок':e?label(e):'Нет занятия')+'</strong><span>'+(e===next&&next?clock:e?e[1].replace(' · ',' — '):'Свободный день')+'</span></div>'
+ $('.cal').innerHTML='<div class="row"><h2>'+fmt(month,{month:'long'})+' '+month.getFullYear()+'</h2><button aria-label="Предыдущий месяц" id="prev">'+icon('left')+'</button><button aria-label="Следующий месяц" id="next">'+icon('right')+'</button></div><div class="grid">'+'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>'<small>'+x+'</small>').join('')+out+'</div><div class="detail"><strong>'+fmt(date(sel))+' / '+(e===next&&next?'По плану':e?label(e):'Нет занятия')+'</strong><span>'+(e===next&&next?clock:e?e[1].replace(' · ',' — '):'Свободный день')+'</span></div>'
  for(let n of [-1,1])$(n===1?'#next':'#prev').onclick=()=>{month.setMonth(month.getMonth()+n);sel=events.find(e=>e[0].startsWith(key(month).slice(0,7)))?.[0]||key(month);calendar();$(n===1?'#next':'#prev').focus({preventScroll:true})}
  ui.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sel=b.dataset.id;calendar();$('[data-id="'+sel+'"]').focus({preventScroll:true})})
  const box=$('#agenda')
@@ -508,9 +508,10 @@ function soundTrace(){
  const a=getScene()
  return '<section class="trace"><h2>Как '+name+' слушает китайский</h2><p>'+theme[1]+'</p>'+(!a.steps.some(v=>v.first)?'<p>Пока нет ответов в этом браузере. Попробуйте вместе на главной.</p>':'')+a.steps.map((v,i)=>!v.first?'':'<div><button data-replay="'+i+'" aria-label="Слушать задание '+(i+1)+'">'+icon('sound')+'</button><div><strong>'+scenes[i][1]+'</strong><p>'+nice(v.time)+'<br>Первый ответ — '+escape(titleOf(v.first))+(v.hintFirst?' с подсказкой':'')+'. '+(v.first===scenes[i][4]?'Верно.':v.ok?'После исправления — '+titleOf(scenes[i][4])+'.':'Пока в работе.')+(v.hint&&!v.hintFirst?' После ответа появилась подсказка.':'')+'</p></div></div>').join('')+'<a class="more" href="#home">Открыть разминку</a></section>'
 }
+const wrapped='<a class="year-card" href="wrapped-2026.html"><img src="assets/desk/katya-2026.webp" width="270" height="170" alt=""><div><small>✦ &nbsp;Твой китайский · 2026</small><strong>Хороших каникул, Катя!</strong><span>Открыть мой год '+icon('go')+'</span></div></a>'
 function room(hero){
- const schedule='<a class="appointment" href="#dates">'+(next?'<strong>'+fmt(date(next[0]))+'</strong> '+clock:'Расписание')+icon('right')+'</a>'
- return '<div class="opening"><div><h1>Привет, '+name+'!</h1></div>'+schedule+'</div><div class="theatre">'+hero+'<div class="console"></div></div><div class="after"></div>'
+ const schedule='<a class="appointment" href="#dates">'+(next?'<strong>По плану · '+fmt(date(next[0]))+'</strong> '+clock:'Расписание')+icon('right')+'</a>'
+ return '<div class="opening"><div><h1>Привет, '+name+'!</h1></div>'+schedule+'</div>'+wrapped+'<div class="theatre">'+hero+'<div class="console"></div></div><div class="after"></div>'
 }
 function runScene(){
  const shell=$('.theatre'),copy=$('.hero .copy'),dock=$('.console'),a=getScene()
@@ -520,10 +521,10 @@ function runScene(){
  const count=required.filter(b=>b.checked).length
  const ready=count===required.length
  const banner=document.createElement('a')
- banner.className='home-assignment'
+ banner.className='home-assignment holiday'
  banner.href='lessons/homework-schoolbus.html'
- banner.innerHTML='<div><strong>'+(ready?'Домашнее задание выполнено ✓':'Активное домашнее задание')+'</strong><span>Мой школьный автобус · 10–12 минут</span></div><b>'+(ready?'Повторить':count?'Продолжить':'Открыть домашку')+' →</b>'
- shell.before(banner)
+ banner.innerHTML='<div><strong>'+(ready?'Домашнее задание выполнено ✓':'Практика по желанию')+'</strong><span>Мой школьный автобус · 10–12 минут</span></div><b>'+(ready?'Повторить':count?'Продолжить':'Открыть практику')+' →</b>'
+ shell.after(banner)
  $('.after').hidden=true
  let seq=0
  const reveal=()=>requestAnimationFrame(()=>{if(dock.getBoundingClientRect().bottom>innerHeight-90)dock.scrollIntoView({block:'end'})})
@@ -598,10 +599,10 @@ function render(){
  ui.querySelectorAll('nav a').forEach((a,i)=>a.setAttribute('aria-current',a.hash===(['#home','#dates','#family','#family','#homework','#trainers','#progress','#voice'][page])?'page':'false'))
  const cal='<section class="cal"></section>',hero=heroView(done)
   const toolbox='<div class="row tools"><h2>'+(s==='askarchinese'?'Мой клуб':'Мои занятия')+'</h2><a href="'+base+'#trainers">Все материалы '+icon('right')+'</a></div><div class="cards">'+cards.map(([t,h,u],i)=>'<a href="'+base+u+'"><img width="92" height="84" src="'+assets+(i+1)+'.webp" alt=""><div><small>'+h+'</small><strong>'+t+'</strong></div>'+icon('right')+'</a>').join('')+'</div>'
-  const family='<div class="pair"><article><small>Игорь, преподаватель / '+fmt(date(last[0]))+'</small><h2>Что получилось</h2><p>'+summary+'</p><h2>Как помочь дома</h2><p>'+tip+'</p><a class="more" href="'+base+'#parents">Полный отчёт и журнал '+icon('right')+'</a></article><article><h2>Абонемент №'+d.subscription+'</h2><div class="ring" style="--pct:'+count*10+'%"><div><b>'+count+' / 10</b>проведено</div></div><strong>Остаток по журналу — '+(10-count)+(plural(10-count))+'</strong><p>'+(next?'Ближайший урок '+fmt(date(next[0]))+'<br>'+clock:'Дата уточняется')+'</p></article></div>'
- const greet='<div class="row greeting"><h1>'+['Привет, '+name+'!','Расписание','Родителям'][page]+'</h1>'+(page===1?'<button id="nearest">К ближайшему уроку</button>':'<span>'+(page===2?name:fmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</span>')+'</div>'
+  const family='<div class="pair"><article><small>Игорь, преподаватель / '+fmt(date(last[0]))+'</small><h2>Что получилось</h2><p>'+summary+'</p><h2>Как помочь дома</h2><p>'+tip+'</p><a class="more" href="'+base+'#parents">Полный отчёт и журнал '+icon('right')+'</a></article><article><h2>Абонемент №'+d.subscription+'</h2><div class="ring" style="--pct:'+count*10+'%"><div><b>'+count+' / 10</b>проведено</div></div><strong>Остаток по журналу — '+(10-count)+(plural(10-count))+'</strong><p>'+(next?'По плану · '+fmt(date(next[0]))+'<br>'+clock:'Дата уточняется')+'</p></article></div>'
+ const greet='<div class="row greeting"><h1>'+['Привет, '+name+'!','Расписание','Родителям'][page]+'</h1>'+(page===1?'<button id="nearest">К следующей дате</button>':'<span>'+(page===2?name:fmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</span>')+'</div>'
  const quick='<div class="quick"><a data-symbol="习" href="#homework">'+(done?'Домашка отмечена':'Моя домашка')+'</a><a data-symbol="说" href="#voice">Мой голос</a><a data-symbol="学" href="#progress">Мой прогресс</a><a data-symbol="书" href="#trainers">Материалы</a></div>'
- $('main').innerHTML=!page?room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
+ $('main').innerHTML=!page?room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?wrapped+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
  if(page===1)calendar()
  if(page===1&&location.hash==='#dates'&&next&&!events.some(e=>e[0]===sel)){sel=next[0];month=date(sel);month.setDate(1);calendar()}
  if(page===2){wireGame();monthPanel(st);familyUI();ui.querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{audio.src='lessons/media/'+scenes[+b.dataset.replay][0]+'.mp3';audio.playbackRate=1;audio.play().catch(()=>b.title='Повтори попытку')})}
@@ -643,7 +644,7 @@ mode.textContent='body.fresh{display:block!important;background:#f5f6f8!importan
 mode.textContent+='student-desk #homework,student-desk #parents,student-desk #progress,student-desk #subscription-history{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere} student-desk .card{border-radius:22px;box-shadow:0 6px 26px #15273a09} student-desk #parents .legacy{max-width:100%;overflow:auto} student-desk .table-scroll{overflow:auto} student-desk .btn{white-space:normal} student-desk #homework{margin:0} student-desk .voice-settings select{max-width:100%}'
 document.head.append(mode)
 const css=document.createElement('link')
-css.rel='stylesheet';css.href=assets+'desk.css?v=20'
+css.rel='stylesheet';css.href=assets+'desk.css?v=26'
 const panel=document.createElement('div')
 panel.className='desk'
 panel.innerHTML='<a class="skipDesk" href="#content">К содержанию</a><header><div class="wrap"><div id="brand"><b lang="zh">中</b><a href="#home">Мой китайский</a></div><nav><a href="#home">Главная</a><a href="#dates">Календарь</a><a href="#family">Родителям</a></nav><button id="avatar" aria-label="Подсказка от друга">'+companion()+'</button><div id="bubble" role="status" hidden></div></div></header><main id="content" class="wrap" tabindex="-1"></main><footer class="wrap"><a href="#trainers">Материалы</a><button id="motion"></button></footer>'
