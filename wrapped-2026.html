@@ -21,9 +21,9 @@ const WRAPPED_DATA = {
   "home": "index.html",
   "heading": "Поменялись ролями",
   "number": 3,
-  "unit": "рисунка",
+  "unit": "слова",
   "date": "6 сентября",
-  "moment": "Ты нарисовала три предмета и назвала их по-китайски. В тот день новым словам меня учила ты!",
+  "moment": "Твой одноклассник-китаец подсказал тебе три слова. А потом на уроке ты научила им меня!",
   "wordsTitle": "Секрет одного иероглифа",
   "prompt": "Что остаётся на месте, когда завтрак превращается в обед, а обед в ужин?",
   "words": [
@@ -638,7 +638,7 @@ const picture=([,,,,bg,art])=>`<svg viewBox="0 0 260 205" aria-hidden="true"><re
 
 const treeIds=[1,9,10,11,5,12,13,14];
 const slips=[
- ['6 сентября · Урок 7','Поменялись ролями','Ты нарисовала линейку, ножницы и ластик. Ты знала все три слова по-китайски, а я тогда впервые услышал их от тебя.',[['尺子','chǐzi','линейка',15],['剪刀','jiǎndāo','ножницы',13],['橡皮','xiàngpí','ластик',16]]],
+ ['6 сентября · Урок 7','Поменялись ролями','Твой одноклассник-китаец подсказал тебе, как по-китайски сказать «линейка», «ножницы» и «ластик». Нажми на слово, чтобы послушать его ещё раз.',[['尺子','chǐzi','линейка',15],['剪刀','jiǎndāo','ножницы',13],['橡皮','xiàngpí','ластик',16]]],
  ['30 августа','Первое сообщение','Ты выучила «Доброе утро!» и тут же написала другу-китайцу. А он ответил иероглифами! С другом Гордоном ты даже провела мини-интервью на китайском.',[['早上好','zǎoshang hǎo','доброе утро',19]]],
  ['Премьера года','Капибары по спецзаказу',`Ты выбрала капибару вместо панды. Вместе с Минмином ${cn('明明','Míngming')} в сериале появились врач Сяомэй ${cn('小美','Xiǎoměi')} и стоматолог Дали ${cn('大力','Dàlì')}.`,[['水豚','shuǐtún','капибара',1]]],
  ['Босс года','Два похожих слова',`Долго путались «в этом году» и «сегодня». Ты их победила! Во втором иероглифе вся разница. ${cn('年','nián')} означает год, а ${cn('天','tiān')} — день. И как забыть Чёрное море с твоей подсказкой «hey-hi»?`,[['今年','jīnnián','в этом году',20],['今天','jīntiān','сегодня',21],['黑海','Hēihǎi','Чёрное море',5]]]
@@ -656,7 +656,7 @@ function tabs(data,id,n){
 }
 function album(n){
  const [when,what,note,clips]=slips[n];
- showSheet('Четыре истории',tabs(['Рисунки','Чат','Кино','Босс'], 'album',n)+`<div class="sheetart photo${n}">${n===2?pic('hero'):picture(photos[n])}</div><p class="stamp">${when}</p><h4>${what}</h4><p>${note}</p>${clips.map(lineButton).join('')}`)
+ showSheet('Четыре истории',tabs(['Слова','Чат','Кино','Босс'], 'album',n)+`<div class="sheetart photo${n}">${n===2?pic('hero'):picture(photos[n])}</div><p class="stamp">${when}</p><h4>${what}</h4><p>${note}</p>${clips.map(lineButton).join('')}`)
 }
 function mysteries(n){
  const c=clues[n];
@@ -679,7 +679,7 @@ function diary(n){
  showSheet('Путевой дневник',tabs(logbook.map(row=>row[0]),'log',n)+`<h4>${t}</h4><p>${p}</p>`)
 }
 function letter(){
- showSheet('Катя, с Новым годом!',`<p>Я до сих пор помню твои рисунки. Ты показала мне ножницы, линейку и ластик, и с того урока я ушёл с тремя новыми словами. Вот за такие моменты я и люблю наши воскресенья.</p>
+ showSheet('Катя, с Новым годом!',`<p>Помнишь, как 6 сентября ты поделилась со мной тремя словами, которые узнала от одноклассника? В тот день я сам кое-чему у тебя научился. Вот за такие моменты я и люблю наши воскресенья.</p>
  <p>Хороших каникул! Желаю тебе выспаться, повидаться с друзьями и провести время так, как хочется тебе.</p>
  <p>Школа на первом месте, китайский — в удовольствие. В 2027 добьём первый учебник!</p>
  <p class="letter-cn">${cn('加油，卡佳！','Jiāyóu, Kǎjiā!')}<br>Вперёд, Катя!</p><p class="sign">Игорь</p>`)
@@ -728,7 +728,7 @@ const baubles=words.map(([z,,,x,y],i)=>`<button data-tree="${i}" aria-pressed="f
 const tracks=songs.map(([z],i)=>`<button data-song="${i}" aria-expanded="false" aria-controls="now" aria-label="Послушать ${z}"><small>0${i+1}</small>${zh(z)}<i class="playmark">${triangle}</i></button>`).join('');
 const stories=[
  ()=>'<section class="stage hero" aria-label="Итоги '+d.year+' года">'+pic('hero')+'<div class="title"><div class="name">'+clean(d.student)+' '+zh(clean(d.han))+'</div><h1>Твой китайский<span class="year">'+d.year+'</span></h1><svg viewBox="0 0 260 30" aria-hidden="true"><path d="M6 22Q96 -6 250 11Q153 5 46 27" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path fill="currentColor" d="M204 -4l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/></svg></div>'+flare(7,15,4.2)+flare(81,11,3.8,1.8)+flare(81,33,5,1)+flare(9,28,2.4,2)+'<button type="button" title="Встряхнуть шар" id="shake" aria-label="Встряхнуть шар с Минмином"><span class="halo"></span></button><span hidden id="greeting">明明 · Míngming · Минмин</span></section>',
- ()=>shell('rhythm','年',`<h2 class="center">${d.heading}</h2><p class="center">6 сентября · Урок 7</p><button class="orbit" data-album="0" aria-label="Посмотреть три слова из рисунков">${orbit}<b class="giant">${count(3)}</b></button><h3 class="center accent">рисунка</h3><div class="record">${d.moment}</div><button class="link" data-album="0">Четыре истории года ${arrow()}</button>`),
+ ()=>shell('rhythm','年',`<h2 class="center">${d.heading}</h2><p class="center">6 сентября · Урок 7</p><button class="orbit" data-album="0" aria-label="Открыть три слова от одноклассника">${orbit}<b class="giant">${count(3)}</b></button><h3 class="center accent">${d.unit}</h3><div class="record">${d.moment}</div><button class="link" data-album="0">Четыре истории года ${arrow()}</button>`),
  ()=>shell('dictionary','字',`<h2>${d.wordsTitle}</h2><p>${d.prompt}</p><div class="worddrop">${d.words.map(([w],i)=>`<button data-word="${i}" aria-pressed="false">${zh(w)}</button>`).join('')}</div><div id="meaning" aria-live="polite">Выбери слово</div><div class="record" id="deduction">Ты знала, как по-китайски «завтрак». А потом сама догадалась, как сказать «обед» и «ужин».</div><button class="link" data-case="1">Ещё две загадки ${arrow()}</button>`),
  ()=>`<section class="stage success"><div class="portrait">${pic('hero')}</div><div class="pagebody"><h2>${d.victory}</h2><p>${d.memory}</p><button data-sound="1" data-zh="水豚" class="motto"><b class="wish-cn">${zh(d.motto)} ${audioGlyph}</b>${d.pinyin}<br>${d.translation}</button><div class="pair"><button class="link" data-album="2">Герои сериала ${arrow()}</button><p class="sign">Игорь</p></div></div></section>`,
  ()=>shell('chapters','时',`<h2>Пять месяцев по воскресеньям</h2><div class="center micro">26 июля — 20 декабря</div><div class="center"><div class="giant accent">${count(16)}</div><p>уроков · ${count(960)} минут живой речи</p></div><p>За эти 16 часов можно посмотреть почти десять полнометражных мультфильмов на китайском!</p><div class="record"><b>Путь к HSK 1</b>${chart}<span class="micro dim">Моя оценка твоего прогресса</span></div><div>${link('Как изменился твой голос','voice')}${link('Как ты практиковалась','practice')}</div>`),
