@@ -1,0 +1,44 @@
+.journal{padding:clamp(16px,3vw,54px);gap:clamp(20px,4vw,82px);grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
+.journalMedia{position:sticky;top:1rem;margin:auto 0;align-self:start;overflow:hidden;border-radius:26px;background:#183f3b;box-shadow:0 12px 32px #56311917}
+.sceneArt{position:relative;overflow:hidden}
+.sceneArt img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;transform-origin:54% 46%;animation:drift17 18s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes drift17{to{transform:scale(1.09)}}
+.sceneArt.moving img{animation-play-state:running}
+.sceneArt span{position:absolute;bottom:.85rem;left:1rem;background:#fffaf0f5;padding:.28rem .7rem;border-radius:24px;font-weight:650;font-size:.86rem}
+.deck{color:#fffaf0;padding:1rem 1.4rem}
+.track17,.deckControls,.journalHead,.thread17,.time17,.signal{display:flex;align-items:center;gap:.8rem}
+.deckControls{justify-content:center;gap:1.5rem;margin-top:.4rem}
+.deckControls button{padding:.25rem .4rem;background:none;color:white;border:0;border-bottom:1px solid #fff6;border-radius:0;font-size:.9rem}
+.deckControls button:hover{border-color:white}
+.listen17{border:0;background:#ffdea3;color:var(--ink);height:3.3rem;width:3.3rem;border-radius:50%;padding:0;font-size:1.3rem}
+.signal{gap:3px;height:3.1rem;flex:1}
+.signal i{flex:1;border-radius:6px;background:#89ada7}
+.signal i.played{background:#ffde9e}
+.track17 output,.time17 output{font-variant-numeric:tabular-nums}
+.journalHead{justify-content:space-between;font-size:.94rem;color:var(--red);font-weight:650;margin-bottom:.8rem}
+.thread17{gap:.35rem}
+.thread17 i{height:6px;background:#dadbd0;width:1.45rem;border-radius:6px}
+.thread17 i.ok{background:var(--ink)}
+.thread17 i.now{background:var(--red)}
+.journal h2{margin-bottom:.55em}
+.journal .first17,.journal .solved17{border-left:4px solid #dfb065;padding:.2rem 1rem;margin:1.25rem 0}
+.journal .solved17{border-color:#55977c}
+.time17{margin:.5rem 0}
+.time17 strong{flex:1}
+.time17 output{font-size:1.65rem;font-weight:650}
+.time17 button{padding:.22rem .75rem;font-size:1.25rem}
+.journal fieldset{margin:.8rem 0;border:none;padding:0;min-width:0}
+.journal legend{padding:0;font-weight:650;margin-bottom:.4rem}
+.journal fieldset button{flex:auto}
+.journal .action17{margin:1rem 0 .45rem}
+.journal .note,.journal #playStatus{font-weight:650}
+.journal .hot{min-height:56px}
+.journal .line details{margin:.24rem 0}
+.journal .line{padding:.45rem .8rem}
+.journal .line summary{font-size:.87rem}
+.journal .line .row{gap:.3rem}
+.journal .marks button{min-height:65px}
+.journal .line [lang=zh] button{min-height:36px}
+@media(min-width:851px) and (max-height:680px){.sceneArt img{max-height:41vh}.deck{padding:.5rem 1rem}}
+@media(max-width:850px){.journal{padding:1rem}.journalMedia{position:static;margin:0 auto 1.1rem}.sceneArt img{max-height:32dvh;aspect-ratio:2}.listen17{width:2.7rem;height:2.7rem}.deck{padding:.55rem .85rem}.deckControls{margin:0}.signal{gap:1.5px;height:2.5rem}.journal fieldset button,.journal .action17 button{padding:.55rem .65rem}.journal .time17{gap:.5rem}.journal .marks button{min-height:52px}}
+@media(prefers-reduced-motion:reduce){.sceneArt img{animation:none}}

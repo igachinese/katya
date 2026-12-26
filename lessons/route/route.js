@@ -14,19 +14,19 @@ function rate(k,n){S.marks[k]=n;save();refresh(k);if(k==='transferSay'&&$('#used
 function assess(k,label){S.labels[k]=label;return '<section class="rate" data-score="'+k+'">'+marks(k)+'</section>'}
 let voice=new Audio(),urls={},frame,playing=false
 function asset(u){return urls[u]||window.pack?.[u]||u}
-function stopMedia(){cancelAnimationFrame(frame);playing=false;voice.pause();$('video')?.pause();document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'))}
+function stopMedia(){stopJournal();cancelAnimationFrame(frame);playing=false;voice.pause();$('video')?.pause();document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'))}
 function playFile(u){stopMedia();voice.muted=false;voice.playbackRate=1;voice.src=asset(u);return voice.play().catch(fail)}
 function fail(){ $('#load').textContent='Ошибка звука или видео. Повтори запуск.' }
-const list=[1,2,3].flatMap(n=>['mp4','mp3','webp'].map(e=>n+'.'+e)).concat(['bus','walk','bicycle'].flatMap(x=>['../media/two-days/transport-'+x+'.webp','../media/two-days/studio/'+x+'.mp3']),'../media/two-days/studio/roadq.mp3')
+const list=[1,2,3].flatMap(i=>['story'+i+'.mp3','story'+i+'.webp']).concat([1,2,3].flatMap(n=>['mp4','mp3','webp'].map(e=>n+'.'+e)).concat(['bus','walk','bicycle'].flatMap(x=>['../media/two-days/transport-'+x+'.webp','../media/two-days/studio/'+x+'.mp3']),'../media/two-days/studio/roadq.mp3'))
 async function loadMedia(){
 let n=0
 await Promise.all(list.map(async u=>{try{let r=await fetch(window.pack?.[u]||u+'?v=16');if(!r.ok)throw Error();let b=await r.blob();if(!b.size)throw Error();urls[u]=URL.createObjectURL(b);$('#load').textContent='Загрузка '+(++n)+' / '+list.length}catch{}}))
 $('#load').innerHTML=n===list.length?'Все материалы загружены':B('Догрузить материалы','loadMedia()')
 }
-function jump(i){if(showPy)togglePy();if(pop.open)pop.close();S.i=Math.max(0,Math.min(14,i));render();stage.scrollTop=0}
+function jump(i,story=false){S.journalOpen=story;if(showPy)togglePy();if(pop.open)pop.close();S.i=Math.max(0,Math.min(14,i));render();stage.scrollTop=0}
 function dialog(s,py=true){pop.innerHTML='<div class="row">'+B('Закрыть','popup.close()')+'</div><br>'+s;if(py){annotate(pop);pop.classList.add("guidePy")}else pop.classList.remove("guidePy");pop.showModal();pop.scrollTop=0}
-function menu(){stopMedia();dialog('<h2>Главы</h2><div class="list">'+titles.map((t,i)=>B(times[i]+' мин · '+t,'jump('+i+')',i===S.i?'hot':'')).join('')+B('Начать заново',"if(confirm(\'Стереть результаты этого урока?\')){window.S=fresh();jump(0)}")+(window.pack?'':'<a href="../../index.html#home">В кабинет</a>')+'</div>')}
-function teacher(){dialog('<h2>План на час</h2><p>Катя говорит, вы нажимаете. Цель — понять время и способ поездки, ответить о себе. Отмечайте только услышанное. При внешней помощи выбирайте «С опорой».</p><p><b>0–5</b> Две фразы из домашки. Пусть поменяет время. Проверьте порядок слов в последней строке листа.</p><p><b>5–10</b> Слушайте без текста. Не исправляйте до первой отметки. Разделите понимание и ответ. Сначала поставьте отметку, затем откройте разбор. Если получилось сразу, попросите узнать, как подруга возвращается домой.</p><p><b>10–20</b> Интервью у школы, разбор, дубляж. Покажите разницу 坐 / 骑 / 走路. Если сложно, в речь берите один вариант.</p><p><b>20–35</b> Часы, сборка, исправление. В середине встаньте и покажите способ движения жестом. Если не успеваете, пропустите сборку.</p><p><b>35–45</b> Обмен ролями и дорога домой. Резерв — 你怎么回家？ Измените время, попросите задать встречный вопрос.</p><p><b>45–53</b> Обязательно вернитесь к сообщению. Сначала оценка, потом разбор при необходимости. Принимаются оба положения времени, 去学校 и 上学. После образца поменяйте маршрут.</p><p><b>53–57</b> Новое сообщение. Спросите, известно ли время выезда. В 6:30 Кэ-кэ завтракает. Время выезда неизвестно. После ответа поменяйте условие — теперь Катя идёт пешком и завтракает в другое время. Не показывайте текст заранее.</p><p><b>57–60</b> Две фразы о себе, сравнение и печать. Исправить отметку можно в соответствующей главе.</p>'+B('К повторной попытке','jump(10)'))}
+function menu(){stopMedia();dialog('<h2>Главы</h2><div class="list">'+titles.map((t,i)=>(isStop(i)?B((i+1)+' · Слушать — '+journals[i-7].title,'openStop('+i+')',i===S.i&&inJournal()?'hot':''):'')+B((i+1)+' · '+t,'jump('+i+')',i===S.i&&!inJournal()?'hot':'')).join('')+B('Начать заново',"if(confirm(\'Стереть результаты этого урока?\')){window.S=fresh();jump(0)}")+(window.pack?'':'<a href="../../index.html#home">В кабинет</a>')+'</div>')}
+function teacher(){dialog('<h2>План на час</h2><p>Катя говорит, вы нажимаете. Цель — понять время и способ поездки, ответить о себе. Отмечайте только услышанное. При внешней помощи выбирайте «С опорой».</p><p><b>0–5</b> Две фразы про своё утро. Пусть поменяет время. Проверьте порядок слов.</p><p><b>5–10</b> Слушайте без текста. Не исправляйте до первой отметки. Разделите понимание и ответ. Сначала поставьте отметку, затем откройте разбор. Если получилось сразу, попросите узнать, как подруга возвращается домой.</p><p><b>10–20</b> Интервью у школы, разбор, дубляж. Покажите разницу 坐 / 骑 / 走路. Если сложно, в речь берите один вариант.</p><p><b>20–35</b> Часы, сборка, исправление. В середине встаньте и покажите способ движения жестом. Если не успеваете, пропустите сборку.</p><p><b>35–45</b> Обмен ролями и дорога домой. Резерв — 你怎么回家？ Измените время, попросите задать встречный вопрос.</p><p><b>45–53</b> Обязательно вернитесь к сообщению. Сначала оценка, потом разбор при необходимости. Принимаются оба положения времени, 去学校 и 上学. После образца поменяйте маршрут.</p><p><b>53–57</b> Новое сообщение. Спросите, известно ли время выезда. В 6:30 Кэ-кэ завтракает. Время выезда неизвестно. После ответа поменяйте условие — теперь Катя идёт пешком и завтракает в другое время. Не показывайте текст заранее.</p><p><b>57–60</b> Две фразы о себе, сравнение и печать. Исправить отметку можно в соответствующей главе.</p>'+B('К повторной попытке','jump(10)'))}
 const dic={'我':'wǒ','你':'nǐ','早上':'zǎoshang','七':'qī','点':'diǎn','六':'liù','半':'bàn','学校':'xuéxiào','骑':'qí','自行车':'zìxíngchē','吃':'chī','早饭':'zǎofàn','去':'qù','坐':'zuò','公共汽车':'gōnggòng qìchē','走路':'zǒulù','今天':'jīntiān','怎么':'zěnme','然后':'ránhòu'}
 function words(z){return z.replace(new RegExp(Object.keys(dic).sort((a,b)=>b.length-a.length).join('|'),'g'),w=>'<button onclick="this.parentNode.nextElementSibling.textContent=\''+w+' · '+dic[w]+'\'">'+w+'</button>')}
 let mode=0
@@ -52,7 +52,7 @@ if(v.ended||m===1&&t>=ls[i][1]){stopMedia();if(!m&&!S.plays[at]){S.plays[at]=1;$
 frame=requestAnimationFrame(tick)}
 tick()}).catch(fail)
 }
-const facts={first:['Время завтрака','Время выезда','Способ поездки','Смысл вопроса'],transfer:['Время завтрака','Способ поездки','Что известно о выезде'],speech:['坐公共汽车','骑自行车','走路','先…然后…','Время перед действием']}
+const facts={first:['Время завтрака','Время выезда','Способ поездки','Смысл вопроса'],transfer:['Время завтрака','Способ поездки','Что известно о выезде'],speech:['坐公共汽车','骑自行车','走路','先…然后…','Время перед действием','坐校车']}
 facts.again=facts.first
 function checks(k){return '<div class="checks">'+facts[k].map((s,i)=>'<label><input type="checkbox" '+(S.facts[k+i]?'checked':'')+' onchange="S.facts[\''+k+i+'\']=this.checked;save()"> '+s+'</label>').join('')+'</div>'}
 function answer(k){
@@ -63,17 +63,17 @@ return '<div class="spread"><section><img class="poster" src="'+asset((final?3:1
 function summary(k){return levels[S.marks[k]||0]+(S.help[k]?' · '+(S.help[k]===1?'повтор':'подсказка'):'')}
 function seen(k){return facts[k].filter((_,i)=>S.facts[k+i]).join(', ')||'Нет отметок'}
 function report(){
-let keys=['first','again','transfer'],names=['В начале','Та же запись','Новая запись'],skills=['Слух в начале','Ответ в начале','Слух при повторной попытке','Ответ при повторной попытке','Новое сообщение','Свой маршрут']
+let keys=['first','again','transfer'],names=['Сяоюй · первая попытка','Сяоюй · повторная попытка','Кэ-кэ · новая запись'],skills=['Первая запись Сяоюй','Первый ответ Сяоюй','Слух при повторной попытке','Ответ при повторной попытке','Новое сообщение','Свой маршрут']
 let ids=keys.flatMap(k=>[k,k+'Say'])
 let group=n=>ids.map((k,i)=>n.includes(S.marks[k])?skills[i]:'').filter(Boolean).join(', ')||'Нет отметок'
-return '<article class="report"><img class="endart" src="'+asset('3.webp')+'"><h2>Катя, посмотри, что получилось</h2><p>Транспорт и распорядок дня · Урок 16<br>Цель — понять голосовое о дороге в школу и рассказать о своём маршруте.</p><table><tr><th>Попытка</th><th>Слух</th><th>Ответ</th></tr>'+keys.map((k,i)=>'<tr><th>'+names[i]+'</th><td>'+summary(k)+'<br><small>'+seen(k)+'</small></td><td>'+summary(k+'Say')+'</td></tr>').join('')+'</table><h3>Что получилось самостоятельно</h3><p>'+group([1])+'</p><p>В своём рассказе · '+seen('speech')+'</p><h3>Что ещё потренировать</h3><p>'+group([2,3,4])+'</p>'+Object.keys(S.labels).filter(k=>k.startsWith('practice')&&S.marks[k]).sort().map(k=>'<div>'+S.labels[k]+' — '+summary(k)+'</div>').join('')+'<h3>На следующем занятии</h3><p>'+(S.marks.transfer===1&&S.marks.transferSay===1?'Поменять школу на кинотеатр и договориться о встрече.':'Сначала послушать короткую фразу, отделить время от действия, затем назвать свой маршрут.')+'</p><p>Учебные примеры · 我七点吃早饭。 我走路去学校。</p><p>Дома · Послушай ответ Сяоюй, прочитай записку и предложи маршрут в школу.</p><div class="row noPrint">'+B('Печать / PDF','window.print()','hot')+B('Исправить отметки','menu()')+'</div></article>'}
+return '<article class="report"><img class="endart" src="'+asset('3.webp')+'"><h2>Катя, посмотри, что получилось</h2><p>Транспорт и распорядок дня · До звонка<br>Цель — понять голосовое о дороге в школу и рассказать о своём маршруте.</p><table><tr><th>Попытка</th><th>Слух</th><th>Ответ</th></tr>'+keys.map((k,i)=>'<tr><th>'+names[i]+'</th><td>'+summary(k)+'<br><small>'+seen(k)+'</small></td><td>'+summary(k+'Say')+'</td></tr>').join('')+'</table><h3>Что получилось самостоятельно</h3><p>'+group([1])+'</p><p>В своём рассказе · '+seen('speech')+'</p><h3>Что ещё потренировать</h3><p>'+group([2,3,4])+'</p>'+Object.keys(S.labels).filter(k=>k.startsWith('practice')&&S.marks[k]).sort().map(k=>'<div>'+S.labels[k]+' — '+summary(k)+'</div>').join('')+''+journalResults()+'<h3>На следующем занятии</h3><p>'+(S.marks.transfer===1&&S.marks.transferSay===1?'Поменять школу на кинотеатр и договориться о встрече.':'Сначала послушать короткую фразу, отделить время от действия, затем назвать свой маршрут.')+'</p><p>Учебные примеры · 我七点吃早饭。 我走路去学校。</p><p>Дома · Собери три фразы и запиши или скажи две фразы о своём утре.</p><div class="row noPrint">'+B('Печать / PDF','window.print()','hot')+B('Исправить отметки','menu()')+'</div></article>'}
 function render(){
 stopMedia();let i=S.i;$('#sounds').hidden=i<3||[10,12].includes(i);$('#py').hidden=[1,3,10,12].includes(i)&&!S.plays[i]
 $('#part').textContent=(i+1)+' / 15 · '+titles[i]
 $('#back').disabled=!i;$('#next').hidden=i===14;$('#next').disabled=[1,3,10,12].includes(i)&&!S.plays[i]
 $('#next').textContent=i===0?'Начать':i===13?'Результат':'Дальше'
-stage.innerHTML=i===0?'<section class="cover" style="background-image:linear-gradient(55deg,#102f31ed,#102f318a 42%,transparent 73%),url('+asset('1.webp')+')"><article><p>Утренний дневник · 早上好</p><h1>До звонка</h1><p>Сяоюй собирает голоса для школьного дневника. Каким будет твоё сообщение?</p><p>Вспомни две фразы из домашки. Во сколько ты встаёшь и завтракаешь?</p>'+B('Открыть голосовое','jump(1)','hot')+'</article></section>':i===1?studio(1,'first'):i===2?answer('first'):i===3?studio(2,'studio'):i<10?practice(i-4):i===10?studio(1,'again'):i===11?answer('again'):i===12?studio(3,'transfer'):i===13?answer('transfer'):report()
-annotate(stage);stage.classList.toggle('guidePy',i===14);save()
+stage.innerHTML=inJournal()?journal():i===0?'<section class="cover" style="background-image:linear-gradient(55deg,#102f31ed,#102f318a 42%,transparent 73%),url('+asset('1.webp')+')"><article><p>Утренний дневник · 早上好</p><h1>До звонка</h1><p>Сяоюй собирает голоса для школьного дневника. Каким будет твоё сообщение?</p><p>Вспомни своё утро. Во сколько ты встаёшь и завтракаешь?</p>'+B('Открыть голосовое','jump(1)','hot')+'</article></section>':i===1?studio(1,'first'):i===2?answer('first'):i===3?studio(2,'studio'):i<10?practice(i-4):i===10?studio(1,'again'):i===11?answer('again'):i===12?studio(3,'transfer'):i===13?answer('transfer'):report()
+if(inJournal()){displayTask();$('#part').textContent=(i+1)+' / 15 · Дневник Линьлинь'}else annotate(stage);stage.classList.toggle('guidePy',i===14);save()
 }
 let showPy=false
 Object.assign(dic,{'八':'bā','四':'sì','下午':'xiàwǔ','好':'hǎo','回家':'huí jiā','先':'xiān','上学':'shàngxué','做作业':'zuò zuòyè','到':'dào','家':'jiā','不':'bù','要':'yào'})
@@ -94,6 +94,7 @@ function annotate(root){
  }
 }
 function readHelp(){
+ if(inJournal()){journalHelp();return}
  if(S.i>=4&&S.i<=9)support('practice'+(S.i-4),2)
 }
 function togglePy(){
@@ -117,8 +118,9 @@ function sounds(){stopMedia();
  <div class="row"><button onclick="playFile('../media/two-days/studio/bus.mp3')">Автобус</button><button onclick="playFile('../media/two-days/studio/walk.mp3')">Пешком</button></div>`,false)
 }
 
-if(new URLSearchParams(location.search).get('resume')==='8'){
- S.i=7
- history.replaceState(null,'',location.pathname+'?v=18')
+Object.assign(dic,journalWords)
+if(new URLSearchParams(location.search).get('resume')==='8'||(window.pack&&!S.diary&&S.i<=7)){
+ S.i=7;S.journalOpen=true
+ if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+'?v=19')
 }
 render();loadMedia()
